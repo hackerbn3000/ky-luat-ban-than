@@ -36,11 +36,12 @@
     .stats strong{color:#182033}
     .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
     .day-label{text-align:center;font-size:11px;color:#8992a3;padding-bottom:2px}
-    .day{border:1px solid #e3e7ef;background:#fafbfc;min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#697386;position:relative}
+    .day{border:1px solid #e3e7ef;background:#fafbfc;min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#697386;position:relative;transition:all 0.15s ease}
     .day.done{background:#182033;color:#fff;border-color:#182033}
     .day.empty{visibility:hidden}
     .day:not(.empty):hover{transform:translateY(-1px);border-color:#aab2c1}
-    .day.today{outline:2px solid #9aa5b8;outline-offset:1px}
+    .day:active{transform:scale(0.95)}
+    .day.today{outline:2px solid #3b82f6;outline-offset:1px;font-weight:800}
     .week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
     .week{border:1px solid #e5e9f2;border-radius:12px;padding:12px;background:#fafbfc}
     .week b{display:block;font-size:13px}
@@ -60,7 +61,6 @@
     .btn.secondary{background:#edf0f5;color:#394357}
     .btn.primary{background:#182033;color:#fff}
     .toast{position:fixed;right:18px;bottom:18px;background:#182033;color:#fff;padding:12px 16px;border-radius:12px;display:none;z-index:20}
-    .loading{opacity:.6;pointer-events:none}
     @media(max-width:700px){
       .app{padding:20px 12px 40px}
       header{align-items:flex-start;flex-direction:column}
@@ -144,8 +144,6 @@
 
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
-
-  // Không cần đăng nhập cho bản demo. ID này dùng để tách dữ liệu của app.
   const APP_USER = "default-user";
 
   const defaultGoals = [
@@ -252,6 +250,7 @@
     const cards=$("cards");
     if(!goals.length){cards.innerHTML='<div class="empty-state">Chưa có mục tiêu nào.</div>';return;}
 
+    // Đã fix: loại bỏ phần gán trùng lặp bên dưới
     cards.innerHTML=goals.map(goal=>{
       if(goal.type==="weekly4") return renderExercise(goal);
       const s=dailyStats(goal), total=daysInMonth();
@@ -282,8 +281,6 @@
           </div>
         </section>`;
     }).join("");
-
-    cards.innerHTML += goals.filter(g=>g.type==="weekly4").map(renderExercise).join("");
 
     cards.querySelectorAll(".day[data-goal]").forEach(btn=>btn.addEventListener("click",()=>toggleDay(goals.find(g=>g.id===btn.dataset.goal),Number(btn.dataset.day))));
     cards.querySelectorAll(".edit").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.id)));
@@ -321,7 +318,9 @@
     for(let i=0;i<offset;i++) cells+='<div class="day empty"></div>';
     for(let d=1;d<=total;d++){
       const done=records[dateKey(d)]?.[goal.id]===true;
-      cells+=`<button class="day ${done?"done":""}" data-goal="${goal.id}" data-day="${d}">${done?"✓":d}</button>`;
+      const today=new Date();
+      const isToday=today.getFullYear()===selectedDate.getFullYear()&&today.getMonth()===selectedDate.getMonth()&&today.getDate()===d;
+      cells+=`<button class="day ${done?"done":""} ${isToday?"today":""}" data-goal="${goal.id}" data-day="${d}">${done?"✓":d}</button>`;
     }
     return cells;
   }
