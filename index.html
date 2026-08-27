@@ -3,483 +3,401 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quản Lý Thẻ Tín Dụng Pro</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Cấu hình PWA (Thêm vào màn hình chính điện thoại) -->
-  <meta name="theme-color" content="#0f172a">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="Quản Lý Thẻ">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlF14bqStoredIExZw7AgVGjhurogVMOtbiBE4bulbmciLAogICJzaG9ydF9uYW1lIjogIlF14bqStoredIExZw7AgVGjhurIiLAogICJzdGFydF91cmwiOiAiLi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwZjE3MmEiLAogICJ0aGVtZV9jb2xvciI6ICIjMGYxNzJhIgp9">
+  <title>Kỷ luật bản thân</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f7fb;color:#182033}
+    button,input,select{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1100px;margin:auto;padding:28px 18px 50px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+    h1{margin:0;font-size:30px}
+    .sub{color:#697386;margin-top:5px}
+    .month{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5e9f2;border-radius:14px;padding:7px 10px}
+    .month button{border:0;background:transparent;font-size:20px;width:32px;height:32px;border-radius:9px}
+    .month button:hover{background:#f0f3f8}
+    .month select{border:0;background:transparent;font-weight:700;outline:0}
+    .summary{background:#182033;color:white;border-radius:22px;padding:24px;margin-bottom:22px;box-shadow:0 12px 30px rgba(24,32,51,.12)}
+    .summary-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .summary-title{font-size:14px;opacity:.75}
+    .overall{font-size:44px;font-weight:800;margin-top:2px}
+    .bar{height:11px;background:#e8ecf3;border-radius:99px;overflow:hidden;margin-top:15px}
+    .summary .bar{background:rgba(255,255,255,.16)}
+    .fill{height:100%;width:0%;background:#fff;border-radius:99px;transition:width .3s}
+    .cards{display:grid;gap:16px}
+    .card{background:#fff;border:1px solid #e5e9f2;border-radius:20px;padding:20px;box-shadow:0 7px 22px rgba(24,32,51,.05)}
+    .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    .goal-name{font-size:19px;font-weight:750}
+    .goal-type{font-size:12px;color:#7b8496;margin-top:4px}
+    .actions{display:flex;gap:5px}
+    .icon-btn{border:0;background:#f1f3f7;border-radius:9px;width:34px;height:34px}
+    .icon-btn:hover{background:#e5e9f0}
+    .stats{display:flex;justify-content:space-between;margin-top:16px;font-size:14px;color:#657084}
+    .stats strong{color:#182033}
+    .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
+    .day-label{text-align:center;font-size:11px;color:#8992a3;padding-bottom:2px}
+    .day{border:1px solid #e3e7ef;background:#fafbfc;min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#697386;position:relative}
+    .day.done{background:#182033;color:#fff;border-color:#182033}
+    .day.empty{visibility:hidden}
+    .day:not(.empty):hover{transform:translateY(-1px);border-color:#aab2c1}
+    .day.today{outline:2px solid #9aa5b8;outline-offset:1px}
+    .week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
+    .week{border:1px solid #e5e9f2;border-radius:12px;padding:12px;background:#fafbfc}
+    .week b{display:block;font-size:13px}
+    .week span{font-size:12px;color:#6d7789}
+    .week.ok{background:#edf5ed;border-color:#b8d2b8}
+    .add{width:100%;margin-top:16px;border:2px dashed #cdd3de;background:transparent;border-radius:17px;padding:16px;font-weight:750;color:#566175}
+    .add:hover{background:#fff;border-color:#9ca6b7}
+    .empty-state{text-align:center;padding:35px;color:#737d8e}
+    .modal-wrap{position:fixed;inset:0;background:rgba(10,15,25,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+    .modal{background:#fff;border-radius:20px;width:min(470px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+    .modal h2{margin:0 0 18px}
+    label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
+    input,select.field{width:100%;border:1px solid #dce1e9;border-radius:11px;padding:11px 12px;outline:0;background:#fff}
+    input:focus,select.field:focus{border-color:#7b879b}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+    .btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700}
+    .btn.secondary{background:#edf0f5;color:#394357}
+    .btn.primary{background:#182033;color:#fff}
+    .toast{position:fixed;right:18px;bottom:18px;background:#182033;color:#fff;padding:12px 16px;border-radius:12px;display:none;z-index:20}
+    .loading{opacity:.6;pointer-events:none}
+    @media(max-width:700px){
+      .app{padding:20px 12px 40px}
+      header{align-items:flex-start;flex-direction:column}
+      .month{width:100%;justify-content:space-between}
+      .summary-top{align-items:flex-end}
+      h1{font-size:25px}
+      .overall{font-size:38px}
+      .calendar{gap:4px}
+      .day{min-height:38px;border-radius:8px;font-size:13px}
+      .week-grid{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
 </head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>🎯 Kỷ luật bản thân</h1>
+      <div class="sub">Theo dõi từng ngày, tiến bộ từng tháng.</div>
+    </div>
+    <div class="month">
+      <button id="prevMonth">‹</button>
+      <select id="monthSelect"></select>
+      <button id="nextMonth">›</button>
+    </div>
+  </header>
 
-<body class="bg-slate-900 text-slate-100 min-h-screen p-4 md:p-8 pb-20">
-  <div class="max-w-4xl mx-auto">
-    <header class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8 pb-4 border-b border-slate-800">
+  <section class="summary">
+    <div class="summary-top">
       <div>
-        <h1 class="text-2xl font-bold text-white flex items-center gap-2">
-          💳 Thống Kê Thẻ Tín Dụng Pro
-        </h1>
-        <p class="text-xs text-slate-400 mt-1">Theo dõi chi tiêu, đếm ngược sao kê & lịch sử tích thưởng</p>
+        <div class="summary-title">TIẾN ĐỘ TỔNG THÁNG</div>
+        <div class="overall" id="overallPercent">0%</div>
       </div>
-      <div class="flex gap-2 w-full sm:w-auto">
-        <button onclick="openMonthlyHistory()" class="flex-1 sm:flex-none bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium px-3 py-2 rounded-lg text-xs shadow border border-slate-700">
-          📜 Lịch Sử Tháng
-        </button>
-        <button onclick="openAddModal()" class="flex-1 sm:flex-none bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-4 py-2 rounded-lg text-xs shadow">
-          + Thêm Thẻ Mới
-        </button>
-      </div>
-    </header>
+      <div id="monthLabel" style="opacity:.75;font-size:14px"></div>
+    </div>
+    <div class="bar"><div class="fill" id="overallBar"></div></div>
+  </section>
 
-    <!-- Danh sách thẻ -->
-    <div id="cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <p class="text-slate-400 text-center col-span-2 py-8">Đang tải dữ liệu thẻ từ Firebase...</p>
+  <main id="cards" class="cards">
+    <div class="empty-state">Đang tải dữ liệu...</div>
+  </main>
+
+  <button class="add" id="addGoal">＋ Thêm mục tiêu</button>
+</div>
+
+<div class="modal-wrap" id="modalWrap">
+  <div class="modal">
+    <h2 id="modalTitle">Thêm mục tiêu</h2>
+    <label for="goalName">Tên mục tiêu</label>
+    <input id="goalName" placeholder="Ví dụ: Đọc sách 30 phút/ngày">
+    <label for="goalIcon">Icon</label>
+    <input id="goalIcon" value="🎯" maxlength="4" placeholder="🎯">
+    <label for="goalType">Kiểu theo dõi</label>
+    <select class="field" id="goalType">
+      <option value="daily">Hàng ngày</option>
+      <option value="weekly4">4 buổi / tuần</option>
+    </select>
+    <div class="modal-actions">
+      <button class="btn secondary" id="cancelModal">Hủy</button>
+      <button class="btn primary" id="saveGoal">Lưu</button>
     </div>
   </div>
+</div>
 
-  <!-- Modal Thêm/Sửa Thẻ -->
-  <div id="modal-add" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center p-4 z-50 backdrop-blur-sm">
-    <div class="bg-slate-800 rounded-xl p-6 max-w-md w-full shadow-2xl border border-slate-700 text-slate-100">
-      <h2 id="modal-title" class="text-lg font-bold mb-4">Thêm Thẻ Tín Dụng</h2>
-      <form id="card-form" class="space-y-4">
-        <input type="hidden" id="card-id" value="">
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Tên Thẻ / Ngân Hàng (VD: TPBank, VPBank, VIB)</label>
-          <input type="text" id="card-name" placeholder="VD: VIB Super Card" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
-        </div>
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Mốc Chi Tiêu (VNĐ)</label>
-            <input type="number" id="card-target" placeholder="10000000" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-300 mb-1">Ngày Sao Kê (Gõ 31 nếu cuối tháng)</label>
-            <input type="number" id="card-statement" min="1" max="31" placeholder="20" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-300 mb-1">Ghi Chú Hoàn Thưởng</label>
-          <input type="text" id="card-reward" placeholder="VD: Hoàn Max Cap 500k điểm, trả hàng tuần" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500 outline-none">
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="closeModal('modal-add')" class="px-4 py-2 text-sm text-slate-400 hover:bg-slate-700 rounded-lg">Hủy</button>
-          <button type="submit" class="px-4 py-2 text-sm bg-indigo-600 text-white rounded-lg hover:bg-indigo-500">Lưu Thẻ</button>
-        </div>
-      </form>
-    </div>
-  </div>
+<div class="toast" id="toast"></div>
 
-  <!-- Modal Xem Lịch Sử Giao Dịch Chi Tiết -->
-  <div id="modal-history" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center p-4 z-50 backdrop-blur-sm">
-    <div class="bg-slate-800 rounded-xl p-6 max-w-lg w-full shadow-2xl border border-slate-700 text-slate-100 max-h-[80vh] flex flex-col">
-      <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
-        <h2 id="history-modal-title" class="text-lg font-bold">Lịch Sử Giao Dịch</h2>
-        <button onclick="closeModal('modal-history')" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      </div>
-      <div id="history-list" class="space-y-2 overflow-y-auto pr-1 flex-1">
-        <!-- Đổ danh sách giao dịch ở đây -->
-      </div>
-    </div>
-  </div>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+  import {
+    getFirestore, collection, doc, getDocs, setDoc, deleteDoc
+  } from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
 
-  <!-- Modal Xem Lịch Sử Các Tháng Đã Chốt -->
-  <div id="modal-monthly" class="fixed inset-0 bg-black/70 hidden flex items-center justify-center p-4 z-50 backdrop-blur-sm">
-    <div class="bg-slate-800 rounded-xl p-6 max-w-lg w-full shadow-2xl border border-slate-700 text-slate-100 max-h-[80vh] flex flex-col">
-      <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2">
-        <h2 class="text-lg font-bold">📜 Lịch Sử Chốt Sổ Các Tháng</h2>
-        <button onclick="closeModal('modal-monthly')" class="text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      </div>
-      <div id="monthly-history-list" class="space-y-3 overflow-y-auto pr-1 flex-1">
-        <!-- Đổ lịch sử tháng ở đây -->
-      </div>
-    </div>
-  </div>
+  const firebaseConfig = {
+    apiKey: "AIzaSyDDNZe3lOcT23L51msA7lpboBfjyqjsYOE",
+    authDomain: "ky-luat-9-2026.firebaseapp.com",
+    projectId: "ky-luat-9-2026",
+    storageBucket: "ky-luat-9-2026.firebasestorage.app",
+    messagingSenderId: "24745927831",
+    appId: "1:24745927831:web:fcc40c667d6f53a4c5f5d2"
+  };
 
-  <!-- Firebase Scripts -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
 
-    // CẤU HÌNH FIREBASE THỰC TẾ CỦA BẠN
-    const firebaseConfig = {
-      apiKey: "AIzaSyCmtLvK0_CZ7EA_zbUjs01lqxN6ifO87Ok",
-      authDomain: "quan-ly-the-tin-dung.firebaseapp.com",
-      projectId: "quan-ly-the-tin-dung",
-      storageBucket: "quan-ly-the-tin-dung.firebasestorage.app",
-      messagingSenderId: "217488003582",
-      appId: "1:217488003582:web:b340037f8845fe0e2070af"
-    };
+  // Không cần đăng nhập cho bản demo. ID này dùng để tách dữ liệu của app.
+  const APP_USER = "default-user";
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const cardsCollection = collection(db, "cards");
+  const defaultGoals = [
+    {id:"goal_soda", name:"Hạn chế uống nước ngọt", icon:"🥤", type:"daily"},
+    {id:"goal_facebook", name:"Đăng bài Facebook", icon:"📱", type:"daily"},
+    {id:"goal_exercise", name:"Tập thể dục 4 buổi / tuần", icon:"🏃", type:"weekly4"}
+  ];
 
-    // Lắng nghe dữ liệu Realtime
-    onSnapshot(cardsCollection, (snapshot) => {
-      const container = document.getElementById("cards-container");
-      if (snapshot.empty) {
-        container.innerHTML = `<div class="col-span-2 text-center py-12 bg-slate-800/50 rounded-xl border border-slate-700 text-slate-400">Chưa có thẻ nào. Nhấn "+ Thêm Thẻ Mới" để tạo thẻ đầu tiên!</div>`;
-        return;
+  let goals = [];
+  let records = {};
+  let selectedDate = new Date();
+  let editingId = null;
+
+  const $ = id => document.getElementById(id);
+  const monthKey = () => {
+    const y = selectedDate.getFullYear();
+    const m = String(selectedDate.getMonth()+1).padStart(2,"0");
+    return `${y}-${m}`;
+  };
+  const daysInMonth = () => new Date(selectedDate.getFullYear(), selectedDate.getMonth()+1, 0).getDate();
+  const dateKey = day => `${monthKey()}-${String(day).padStart(2,"0")}`;
+
+  function showToast(text){
+    const t=$("toast"); t.textContent=text; t.style.display="block";
+    clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>t.style.display="none",2200);
+  }
+
+  async function loadGoals(){
+    const snap = await getDocs(collection(db,"users",APP_USER,"goals"));
+    goals = snap.docs.map(d=>({id:d.id,...d.data()}));
+    if(!goals.length){
+      for(const g of defaultGoals){
+        await setDoc(doc(db,"users",APP_USER,"goals",g.id),g);
       }
-      container.innerHTML = "";
-      snapshot.docs.forEach(docSnap => {
-        const data = docSnap.data();
-        const id = docSnap.id;
-        const current = Number(data.currentSpending) || 0;
-        const target = Number(data.target) || 1;
-
-        // Tính % chính xác
-        const rawPercent = (current / target) * 100;
-        const displayPercent = rawPercent < 0.01 && rawPercent > 0 ? 0.01 : Number(rawPercent.toFixed(2));
-        const barWidth = Math.min(rawPercent, 100);
-
-        const theme = getBankTheme(data.name);
-        const statementInfo = getDaysUntilStatement(data.statementDay);
-        const rewardEstimate = calculateRewardEstimate(data.name, current, target);
-
-        let countdownBadge = statementInfo.isToday 
-          ? `<span class="bg-rose-500 text-white font-semibold text-xs px-2.5 py-1 rounded-full animate-pulse shadow">Hôm nay chốt sao kê!</span>`
-          : statementInfo.daysLeft <= 3
-          ? `<span class="bg-amber-500 text-slate-900 font-semibold text-xs px-2.5 py-1 rounded-full shadow">Còn ${statementInfo.daysLeft} ngày (Gấp)</span>`
-          : `<span class="${theme.badgeBg} text-xs px-2.5 py-1 rounded-full border">Còn ${statementInfo.daysLeft} ngày</span>`;
-
-        container.innerHTML += `
-          <div class="${theme.cardBg} rounded-xl shadow-xl border border-white/10 p-5 flex flex-col justify-between transition-all duration-300">
-            <div>
-              <div class="flex justify-between items-start mb-3">
-                <div>
-                  <h3 class="font-bold text-lg ${theme.headerText}">${data.name}</h3>
-                  <div class="flex items-center gap-2 mt-1">
-                    <span class="text-xs ${theme.subText}">Sao kê: Ngày ${data.statementDay === 31 ? 'cuối tháng' : data.statementDay}</span>
-                    ${countdownBadge}
-                  </div>
-                </div>
-                <div class="space-x-1 shrink-0">
-                  <button onclick="editCard('${id}', '${data.name}', ${data.target}, ${data.statementDay}, '${data.rewardNote || ''}')" class="text-xs text-white/70 hover:text-white px-2 py-1 rounded hover:bg-white/10">Sửa</button>
-                  <button onclick="deleteCard('${id}')" class="text-xs text-rose-300 hover:text-rose-100 px-2 py-1 rounded hover:bg-rose-500/20">Xóa</button>
-                </div>
-              </div>
-
-              <!-- Tiến trình chi tiêu -->
-              <div class="mt-4">
-                <div class="flex justify-between text-xs font-semibold mb-1">
-                  <span class="${theme.spendText}">Đã quẹt: ${current.toLocaleString('vi-VN')} đ</span>
-                  <span class="${displayPercent >= 100 ? 'text-emerald-400 font-bold' : theme.accentText}">${displayPercent}%</span>
-                </div>
-                <div class="w-full ${theme.progressBg} rounded-full h-3 p-0.5 border border-white/10">
-                  <div class="${displayPercent >= 100 ? 'bg-emerald-400' : theme.progressBar} h-2 rounded-full transition-all duration-500" style="width: ${barWidth}%"></div>
-                </div>
-                <p class="text-xs ${theme.subText} mt-1 text-right">Mốc: ${target.toLocaleString('vi-VN')} đ</p>
-              </div>
-
-              <!-- Ước tính phần thưởng & Ghi chú -->
-              <div class="mt-3 space-y-2">
-                <div class="p-2.5 ${theme.rewardBg} rounded-lg text-xs border backdrop-blur-sm flex justify-between items-center">
-                  <span>🎯 Tiến độ hoàn thưởng:</span>
-                  <span class="font-bold ${theme.accentText}">${rewardEstimate}</span>
-                </div>
-                ${data.rewardNote ? `<div class="p-2 bg-black/20 rounded text-xs text-white/80 italic">💡 ${data.rewardNote}</div>` : ''}
-              </div>
-            </div>
-
-            <!-- Nhập chi tiêu mới -->
-            <div class="mt-5 pt-4 border-t border-white/10 space-y-2">
-              <div class="flex gap-2">
-                <input type="number" id="spend-input-${id}" placeholder="+ Số tiền quẹt" class="${theme.inputBg} rounded-lg p-2 text-xs w-2/3 outline-none border focus:ring-1">
-                <input type="text" id="spend-note-${id}" placeholder="Ghi chú" class="${theme.inputBg} rounded-lg p-2 text-xs w-1/3 outline-none border focus:ring-1">
-              </div>
-              <div class="flex justify-between items-center gap-2 pt-1">
-                <div class="flex gap-1">
-                  <button onclick="viewHistory('${id}', '${data.name}')" class="text-xs text-white/80 hover:text-white bg-white/10 hover:bg-white/20 px-2.5 py-1.5 rounded-lg border border-white/10">📜 Lịch sử</button>
-                  <button onclick="closeMonth('${id}', '${data.name}', ${current}, ${target})" class="text-xs text-amber-300 hover:text-amber-200 bg-amber-500/20 hover:bg-amber-500/30 px-2.5 py-1.5 rounded-lg border border-amber-500/30">🔒 Chốt tháng</button>
-                </div>
-                <button onclick="addSpending('${id}', ${current})" class="${theme.btnBg} text-xs font-medium px-4 py-1.5 rounded-lg shrink-0 shadow transition-colors">Cập nhật</button>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-    });
-
-    // Hàm ước tính phần thưởng
-    function calculateRewardEstimate(cardName, current, target) {
-      const name = cardName.toUpperCase();
-      const percent = (current / target) * 100;
-
-      if (name.includes('SUPER CARD')) {
-        const points = Math.min(Math.floor((current / target) * 500000), 500000);
-        return `${points.toLocaleString('vi-VN')} / 500.000 điểm`;
-      }
-      if (percent >= 100) {
-        return "🎉 Đã ĐẠT MỐC Hoàn Thưởng!";
-      }
-      return `Đạt ${percent.toFixed(1)}% mốc thưởng`;
+      goals=[...defaultGoals];
     }
+  }
 
-    // Xử lý Thêm / Chỉnh Sửa Thẻ (Đã sửa triệt để lỗi ghi đè ID)
-    document.getElementById("card-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const cardIdInput = document.getElementById("card-id");
-      const id = cardIdInput.value.trim();
+  async function loadRecords(){
+    const snap = await getDocs(collection(db,"users",APP_USER,"months",monthKey(),"records"));
+    records={};
+    snap.forEach(d=>records[d.id]=d.data());
+  }
 
-      const name = document.getElementById("card-name").value.trim();
-      const target = Number(document.getElementById("card-target").value);
-      const statementDay = Number(document.getElementById("card-statement").value);
-      const rewardNote = document.getElementById("card-reward").value.trim();
+  async function toggleDay(goal, day){
+    const key=dateKey(day);
+    const ref=doc(db,"users",APP_USER,"months",monthKey(),"records",key);
+    const current=records[key]?.[goal.id] === true;
+    records[key]={...(records[key]||{}),[goal.id]:!current};
+    await setDoc(ref,records[key],{merge:true});
+    render();
+  }
 
-      if (id !== "") {
-        // Cập nhật thẻ cũ
-        await updateDoc(doc(db, "cards", id), { name, target, statementDay, rewardNote });
-      } else {
-        // Tạo thẻ MỚI HOÀN TOÀN
-        await addDoc(cardsCollection, { 
-          name, 
-          target, 
-          statementDay, 
-          rewardNote, 
-          currentSpending: 0, 
-          history: [] 
-        });
+  function dailyStats(goal){
+    const total=daysInMonth();
+    let done=0;
+    for(let d=1;d<=total;d++) if(records[dateKey(d)]?.[goal.id]) done++;
+    return {done,total,pct: total ? Math.round(done/total*100) : 0};
+  }
+
+  function exerciseStats(goal){
+    const total=daysInMonth();
+    let done=0;
+    for(let d=1;d<=total;d++) if(records[dateKey(d)]?.[goal.id]) done++;
+    const weeks=[];
+    let weekCount=0;
+    let weekDone=0;
+    for(let d=1;d<=total;d++){
+      const date=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),d);
+      const mondayIndex=(date.getDay()+6)%7;
+      if(mondayIndex===0 && d!==1){
+        weeks.push({done:weekDone});
+        weekCount++;
+        weekDone=0;
       }
+      if(records[dateKey(d)]?.[goal.id]) weekDone++;
+    }
+    weeks.push({done:weekDone}); weekCount++;
+    const achieved=weeks.filter(w=>w.done>=4).length;
+    return {done,total,pct:weekCount?Math.round(achieved/weekCount*100):0,weeks,weekCount,achieved};
+  }
 
-      closeModal('modal-add');
-    });
+  function overall(){
+    if(!goals.length) return 0;
+    let sum=0;
+    goals.forEach(g=>sum += g.type==="weekly4" ? exerciseStats(g).pct : dailyStats(g).pct);
+    return Math.round(sum/goals.length);
+  }
 
-    // Cập nhật chi tiêu
-    window.addSpending = async (id, currentVal) => {
-      const input = document.getElementById(`spend-input-${id}`);
-      const noteInput = document.getElementById(`spend-note-${id}`);
-      const val = Number(input.value);
-      const note = noteInput.value.trim() || "Chuyển khoản / Quẹt thẻ";
+  function renderMonthSelect(){
+    const y=selectedDate.getFullYear(), m=selectedDate.getMonth();
+    $("monthLabel").textContent=new Intl.DateTimeFormat("vi-VN",{month:"long",year:"numeric"}).format(selectedDate);
+    $("monthSelect").innerHTML=Array.from({length:12},(_,i)=>{
+      const value=String(i+1).padStart(2,"0");
+      return `<option value="${i}" ${i===m?"selected":""}>Tháng ${value}/${y}</option>`;
+    }).join("");
+  }
 
-      if (val) {
-        const cardRef = doc(db, "cards", id);
-        const cardSnap = await getDoc(cardRef);
-        const history = cardSnap.data().history || [];
+  function render(){
+    renderMonthSelect();
+    const op=overall();
+    $("overallPercent").textContent=op+"%";
+    $("overallBar").style.width=op+"%";
+    const cards=$("cards");
+    if(!goals.length){cards.innerHTML='<div class="empty-state">Chưa có mục tiêu nào.</div>';return;}
 
-        const newLog = {
-          amount: val,
-          note: note,
-          timestamp: new Date().toLocaleString('vi-VN')
-        };
-
-        await updateDoc(cardRef, {
-          currentSpending: currentVal + val,
-          history: [newLog, ...history]
-        });
-
-        input.value = "";
-        noteInput.value = "";
+    cards.innerHTML=goals.map(goal=>{
+      if(goal.type==="weekly4") return renderExercise(goal);
+      const s=dailyStats(goal), total=daysInMonth();
+      const first=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
+      const offset=(first.getDay()+6)%7;
+      let cells="";
+      for(let i=0;i<offset;i++) cells+='<div class="day empty"></div>';
+      for(let d=1;d<=total;d++){
+        const done=records[dateKey(d)]?.[goal.id]===true;
+        const today=new Date();
+        const isToday=today.getFullYear()===selectedDate.getFullYear()&&today.getMonth()===selectedDate.getMonth()&&today.getDate()===d;
+        cells+=`<button class="day ${done?"done":""} ${isToday?"today":""}" data-goal="${goal.id}" data-day="${d}">${done?"✓":d}</button>`;
       }
-    };
-
-    // Xem lịch sử từng giao dịch
-    window.viewHistory = async (id, cardName) => {
-      document.getElementById("history-modal-title").innerText = `Lịch Sử Giao Dịch: ${cardName}`;
-      const cardSnap = await getDoc(doc(db, "cards", id));
-      const history = cardSnap.data().history || [];
-      const container = document.getElementById("history-list");
-
-      if (history.length === 0) {
-        container.innerHTML = `<p class="text-center text-slate-400 py-6 text-xs">Chưa có giao dịch nào được ghi nhận.</p>`;
-      } else {
-        container.innerHTML = history.map((item, idx) => `
-          <div class="bg-slate-900 border border-slate-700/60 rounded-lg p-3 flex justify-between items-center text-xs">
-            <div>
-              <p class="font-bold text-emerald-400">+${item.amount.toLocaleString('vi-VN')} đ</p>
-              <p class="text-slate-300 mt-0.5">${item.note}</p>
-              <p class="text-slate-500 text-[10px]">${item.timestamp}</p>
+      return `
+        <section class="card">
+          <div class="card-head">
+            <div><div class="goal-name">${escapeHtml(goal.icon||"🎯")} ${escapeHtml(goal.name)}</div><div class="goal-type">Theo dõi hàng ngày</div></div>
+            <div class="actions">
+              <button class="icon-btn edit" data-id="${goal.id}" title="Sửa">✏️</button>
+              <button class="icon-btn delete" data-id="${goal.id}" title="Xóa">🗑️</button>
             </div>
-            <button onclick="deleteHistoryItem('${id}', ${idx})" class="text-rose-400 hover:text-rose-300 text-xs px-2 py-1 bg-rose-500/10 rounded">Xóa</button>
           </div>
-        `).join('');
-      }
-      openModal('modal-history');
-    };
+          <div class="stats"><span>Hoàn thành: <strong>${s.done}/${s.total} ngày</strong></span><strong>${s.pct}%</strong></div>
+          <div class="bar"><div class="fill" style="width:${s.pct}%;background:#182033"></div></div>
+          <div class="calendar">
+            ${["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="day-label">${x}</div>`).join("")}
+            ${cells}
+          </div>
+        </section>`;
+    }).join("");
 
-    window.deleteHistoryItem = async (cardId, index) => {
-      if (confirm("Xóa giao dịch này và trừ tiền tương ứng?")) {
-        const cardRef = doc(db, "cards", cardId);
-        const cardSnap = await getDoc(cardRef);
-        const data = cardSnap.data();
-        const history = data.history || [];
-        const deletedItem = history[index];
+    cards.innerHTML += goals.filter(g=>g.type==="weekly4").map(renderExercise).join("");
 
-        history.splice(index, 1);
-        const newSpending = Math.max(0, (data.currentSpending || 0) - deletedItem.amount);
+    cards.querySelectorAll(".day[data-goal]").forEach(btn=>btn.addEventListener("click",()=>toggleDay(goals.find(g=>g.id===btn.dataset.goal),Number(btn.dataset.day))));
+    cards.querySelectorAll(".edit").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.id)));
+    cards.querySelectorAll(".delete").forEach(b=>b.addEventListener("click",()=>removeGoal(b.dataset.id)));
+  }
 
-        await updateDoc(cardRef, {
-          currentSpending: newSpending,
-          history: history
-        });
-        viewHistory(cardId, data.name);
-      }
-    };
+  function renderExercise(goal){
+    const s=exerciseStats(goal);
+    return `
+      <section class="card">
+        <div class="card-head">
+          <div><div class="goal-name">${escapeHtml(goal.icon||"🏃")} ${escapeHtml(goal.name)}</div><div class="goal-type">Mục tiêu: đạt ít nhất 4 buổi trong mỗi tuần</div></div>
+          <div class="actions">
+            <button class="icon-btn edit" data-id="${goal.id}" title="Sửa">✏️</button>
+            <button class="icon-btn delete" data-id="${goal.id}" title="Xóa">🗑️</button>
+          </div>
+        </div>
+        <div class="stats"><span>Tuần đạt mục tiêu: <strong>${s.achieved}/${s.weekCount}</strong></span><strong>${s.pct}%</strong></div>
+        <div class="bar"><div class="fill" style="width:${s.pct}%;background:#182033"></div></div>
+        <div class="week-grid">
+          ${s.weeks.map((w,i)=>`<div class="week ${w.done>=4?"ok":""}"><b>Tuần ${i+1} ${w.done>=4?"✅":"❌"}</b><span>${w.done}/4 buổi</span></div>`).join("")}
+        </div>
+        <div class="stats" style="margin-top:16px"><span>Chấm từng ngày ở lịch bên dưới</span><span>Đã tập: <strong>${s.done} ngày</strong></span></div>
+        <div class="calendar">
+          ${["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="day-label">${x}</div>`).join("")}
+          ${exerciseCalendar(goal)}
+        </div>
+      </section>`;
+  }
 
-    // Chốt sổ tháng
-    window.closeMonth = async (id, name, current, target) => {
-      const monthName = prompt("Nhập tên tháng chốt sổ (VD: Tháng 08/2026):", `Tháng ${new Date().getMonth() + 1}/${new Date().getFullYear()}`);
-      if (!monthName) return;
-
-      const monthlyRef = collection(db, "monthly_archive");
-      await addDoc(monthlyRef, {
-        cardName: name,
-        month: monthName,
-        totalSpent: current,
-        target: target,
-        closedAt: new Date().toLocaleString('vi-VN')
-      });
-
-      await updateDoc(doc(db, "cards", id), {
-        currentSpending: 0,
-        history: []
-      });
-
-      alert(`Đã chốt sổ ${monthName} cho thẻ ${name} thành công!`);
-    };
-
-    window.openMonthlyHistory = () => {
-      onSnapshot(collection(db, "monthly_archive"), (snapshot) => {
-        const container = document.getElementById("monthly-history-list");
-        if (snapshot.empty) {
-          container.innerHTML = `<p class="text-center text-slate-400 py-6 text-xs">Chưa có dữ liệu chốt sổ tháng nào.</p>`;
-        } else {
-          container.innerHTML = snapshot.docs.map(docSnap => {
-            const d = docSnap.data();
-            const isReached = d.totalSpent >= d.target;
-            return `
-              <div class="bg-slate-900 border border-slate-700 p-3 rounded-lg text-xs space-y-1">
-                <div class="flex justify-between font-bold">
-                  <span class="text-indigo-400">${d.cardName} (${d.month})</span>
-                  <span class="${isReached ? 'text-emerald-400' : 'text-amber-400'}">${isReached ? '🎉 Đạt Mốc' : 'Chưa Đạt'}</span>
-                </div>
-                <div class="flex justify-between text-slate-300">
-                  <span>Tổng chi: ${d.totalSpent.toLocaleString('vi-VN')} đ</span>
-                  <span>Mốc: ${d.target.toLocaleString('vi-VN')} đ</span>
-                </div>
-                <p class="text-[10px] text-slate-500">Chốt lúc: ${d.closedAt}</p>
-              </div>
-            `;
-          }).join('');
-        }
-        openModal('modal-monthly');
-      });
-    };
-
-    // Utility & Theme Functions
-    function getBankTheme(cardName = '') {
-      const name = cardName.toUpperCase();
-      if (name.includes('TP')) {
-        return {
-          cardBg: 'bg-purple-950/80',
-          headerText: 'text-purple-100',
-          subText: 'text-purple-300',
-          badgeBg: 'bg-purple-900/60 text-purple-200 border-purple-700',
-          progressBg: 'bg-purple-950',
-          progressBar: 'bg-amber-400',
-          spendText: 'text-purple-200',
-          rewardBg: 'bg-purple-900/40 text-purple-200 border-purple-700/50',
-          btnBg: 'bg-amber-500 hover:bg-amber-600 text-slate-900',
-          inputBg: 'bg-purple-900/60 text-white placeholder-purple-400 border-purple-700 focus:ring-amber-400',
-          accentText: 'text-amber-300'
-        };
-      }
-      if (name.includes('VP')) {
-        return {
-          cardBg: 'bg-emerald-950/80',
-          headerText: 'text-emerald-100',
-          subText: 'text-emerald-300',
-          badgeBg: 'bg-emerald-900/60 text-emerald-200 border-emerald-700',
-          progressBg: 'bg-emerald-950',
-          progressBar: 'bg-emerald-400',
-          spendText: 'text-emerald-200',
-          rewardBg: 'bg-emerald-900/40 text-emerald-200 border-emerald-700/50',
-          btnBg: 'bg-emerald-500 hover:bg-emerald-600 text-white',
-          inputBg: 'bg-emerald-900/60 text-white placeholder-emerald-400 border-emerald-700 focus:ring-emerald-400',
-          accentText: 'text-emerald-300'
-        };
-      }
-      if (name.includes('VIB')) {
-        return {
-          cardBg: 'bg-blue-950/80',
-          headerText: 'text-blue-100',
-          subText: 'text-blue-300',
-          badgeBg: 'bg-blue-900/60 text-blue-200 border-blue-700',
-          progressBg: 'bg-blue-950',
-          progressBar: 'bg-orange-400',
-          spendText: 'text-blue-200',
-          rewardBg: 'bg-blue-900/40 text-blue-200 border-blue-700/50',
-          btnBg: 'bg-orange-500 hover:bg-orange-600 text-white',
-          inputBg: 'bg-blue-900/60 text-white placeholder-blue-400 border-blue-700 focus:ring-orange-400',
-          accentText: 'text-orange-300'
-        };
-      }
-      return {
-        cardBg: 'bg-slate-800',
-        headerText: 'text-slate-100',
-        subText: 'text-slate-300',
-        badgeBg: 'bg-slate-700/60 text-slate-200 border-slate-600',
-        progressBg: 'bg-slate-900',
-        progressBar: 'bg-indigo-400',
-        spendText: 'text-slate-300',
-        rewardBg: 'bg-slate-900/40 text-slate-200 border-slate-700',
-        btnBg: 'bg-indigo-500 hover:bg-indigo-600 text-white',
-        inputBg: 'bg-slate-900/60 text-white placeholder-slate-400 border-slate-700 focus:ring-indigo-400',
-        accentText: 'text-indigo-300'
-      };
+  function exerciseCalendar(goal){
+    const total=daysInMonth(), first=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
+    const offset=(first.getDay()+6)%7;
+    let cells="";
+    for(let i=0;i<offset;i++) cells+='<div class="day empty"></div>';
+    for(let d=1;d<=total;d++){
+      const done=records[dateKey(d)]?.[goal.id]===true;
+      cells+=`<button class="day ${done?"done":""}" data-goal="${goal.id}" data-day="${d}">${done?"✓":d}</button>`;
     }
+    return cells;
+  }
 
-    function getDaysUntilStatement(statementDayInput) {
-      const today = new Date();
-      const currentYear = today.getFullYear();
-      const currentMonth = today.getMonth();
-      const todayDate = today.getDate();
+  function escapeHtml(s){
+    return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
+  }
 
-      const lastDayOfCurrentMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
-      let actualStatementDay = Math.min(statementDayInput, lastDayOfCurrentMonth);
-
-      let targetDate = new Date(currentYear, currentMonth, actualStatementDay);
-
-      if (todayDate > actualStatementDay) {
-        const lastDayOfNextMonth = new Date(currentYear, currentMonth + 2, 0).getDate();
-        const nextStatementDay = Math.min(statementDayInput, lastDayOfNextMonth);
-        targetDate = new Date(currentYear, currentMonth + 1, nextStatementDay);
-      }
-
-      const diffTime = targetDate.getTime() - new Date(currentYear, currentMonth, todayDate).getTime();
-      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-
-      return { daysLeft: diffDays, isToday: diffDays === 0 };
+  function openModal(id=null){
+    editingId=id;
+    $("modalTitle").textContent=id?"Sửa mục tiêu":"Thêm mục tiêu";
+    if(id){
+      const g=goals.find(x=>x.id===id);
+      $("goalName").value=g.name;
+      $("goalIcon").value=g.icon||"🎯";
+      $("goalType").value=g.type||"daily";
+    }else{
+      $("goalName").value=""; $("goalIcon").value="🎯"; $("goalType").value="daily";
     }
+    $("modalWrap").style.display="flex";
+    $("goalName").focus();
+  }
 
-    // Quản lý Modal & Reset Form an toàn
-    window.openAddModal = () => {
-      document.getElementById("card-form").reset();
-      document.getElementById("card-id").value = ""; // Xóa sạch ID cũ để tạo mới
-      document.getElementById("modal-title").innerText = "Thêm Thẻ Tín Dụng";
-      openModal('modal-add');
-    };
+  $("cancelModal").onclick=()=>$("modalWrap").style.display="none";
+  $("modalWrap").onclick=e=>{if(e.target===$("modalWrap")) $("modalWrap").style.display="none"};
+  $("addGoal").onclick=()=>openModal();
 
-    window.editCard = (id, name, target, statementDay, rewardNote) => {
-      document.getElementById("card-id").value = id;
-      document.getElementById("card-name").value = name;
-      document.getElementById("card-target").value = target;
-      document.getElementById("card-statement").value = statementDay;
-      document.getElementById("card-reward").value = rewardNote;
-      document.getElementById("modal-title").innerText = "Chỉnh Sửa Thẻ";
-      openModal('modal-add');
-    };
+  $("saveGoal").onclick=async()=>{
+    const name=$("goalName").value.trim();
+    if(!name){alert("Vui lòng nhập tên mục tiêu.");return}
+    const data={name,icon:$("goalIcon").value.trim()||"🎯",type:$("goalType").value};
+    if(editingId){
+      await setDoc(doc(db,"users",APP_USER,"goals",editingId),data,{merge:true});
+      goals=goals.map(g=>g.id===editingId?{...g,...data}:g);
+      showToast("Đã cập nhật mục tiêu");
+    }else{
+      const id="goal_"+Date.now();
+      await setDoc(doc(db,"users",APP_USER,"goals",id),data);
+      goals.push({id,...data});
+      showToast("Đã thêm mục tiêu");
+    }
+    $("modalWrap").style.display="none"; render();
+  };
 
-    window.deleteCard = async (id) => {
-      if (confirm("Bạn có chắc chắn muốn xóa thẻ này?")) {
-        await deleteDoc(doc(db, "cards", id));
-      }
-    };
+  async function removeGoal(id){
+    const g=goals.find(x=>x.id===id);
+    if(!g || !confirm(`Xóa mục tiêu "${g.name}"?`)) return;
+    await deleteDoc(doc(db,"users",APP_USER,"goals",id));
+    goals=goals.filter(x=>x.id!==id);
+    render(); showToast("Đã xóa mục tiêu");
+  }
 
-    window.openModal = (id) => document.getElementById(id).classList.remove("hidden");
-    window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
-  </script>
+  $("prevMonth").onclick=async()=>{
+    selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()-1,1);
+    await loadRecords(); render();
+  };
+  $("nextMonth").onclick=async()=>{
+    selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()+1,1);
+    await loadRecords(); render();
+  };
+  $("monthSelect").onchange=async e=>{
+    selectedDate=new Date(selectedDate.getFullYear(),Number(e.target.value),1);
+    await loadRecords(); render();
+  };
+
+  async function start(){
+    try{
+      await loadGoals();
+      await loadRecords();
+      render();
+    }catch(err){
+      console.error(err);
+      $("cards").innerHTML=`<div class="empty-state"><b>Không thể kết nối Firebase.</b><br><br>Hãy kiểm tra Firestore Database và Rules trong Firebase Console.<br><small>${escapeHtml(err.message)}</small></div>`;
+    }
+  }
+  start();
+</script>
 </body>
 </html>
