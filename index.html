@@ -48,18 +48,20 @@
     .today-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
     .today-title{font-size:16px;font-weight:800;color:#182033;display:flex;align-items:center;gap:8px}
     .today-hint{font-size:12px;color:#697386}
-    .today-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+    .today-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
     .today-item{border:1.5px solid #e5e9f2;background:#f9fafc;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:all .15s;text-align:left}
     .today-item:hover{border-color:#b8c4d9;transform:translateY(-1px)}
     .today-item:active{transform:scale(0.98)}
     .today-item.done{background:#182033;border-color:#182033;color:#fff}
+    .today-item.limit-used{background:#fef2f2;border-color:#fca5a5;color:#991b1b}
     .today-item.freeze{background:#fffbeb;border-color:#f59e0b;color:#92400e}
     .today-item-left{display:flex;align-items:center;gap:10px;min-width:0}
-    .today-icon{font-size:22px;shrink:0}
+    .today-icon{font-size:22px;flex-shrink:0}
     .today-name{font-weight:750;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .today-streak{font-size:11px;opacity:.75;margin-top:2px}
-    .today-check{width:28px;height:28px;border-radius:9px;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;shrink:0;background:#fff;color:#182033}
+    .today-streak{font-size:11px;opacity:.8;margin-top:2px}
+    .today-check{width:30px;height:30px;border-radius:9px;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;flex-shrink:0;background:#fff;color:#182033}
     .today-item.done .today-check{background:#10b981;border-color:#10b981;color:#fff}
+    .today-item.limit-used .today-check{background:#ef4444;border-color:#ef4444;color:#fff}
     .today-item.freeze .today-check{background:#f59e0b;border-color:#f59e0b;color:#fff}
 
     /* Cards */
@@ -69,6 +71,7 @@
     .goal-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
     .goal-name{font-size:19px;font-weight:800}
     .streak-pill{font-size:12px;font-weight:750;padding:3px 9px;border-radius:99px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+    .streak-pill.good{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
     .streak-pill.zero{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
     .goal-type{font-size:12px;color:#7b8496;margin-top:4px}
     .actions{display:flex;gap:6px;align-items:center}
@@ -84,6 +87,7 @@
     .day-label{text-align:center;font-size:11px;font-weight:700;color:#8992a3;padding-bottom:2px}
     .day{border:1px solid #e3e7ef;background:#fafbfc;min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#697386;position:relative;transition:all 0.12s ease;user-select:none}
     .day.done{background:#182033;color:#fff;border-color:#182033}
+    .day.limit-used{background:#fef2f2;color:#dc2626;border-color:#fca5a5}
     .day.freeze{background:#fef3c7;color:#b45309;border-color:#f59e0b}
     .day.future{opacity:.55}
     .day.empty{visibility:hidden}
@@ -97,6 +101,8 @@
     .week span{font-size:12px;color:#6d7789}
     .week.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
     .week.ok span{color:#047857}
+    .week.over{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+    .week.over span{color:#b91c1c}
 
     .legend{display:flex;gap:14px;font-size:11px;color:#7b8496;margin-top:12px;flex-wrap:wrap}
     .legend span{display:inline-flex;align-items:center;gap:5px}
@@ -113,6 +119,7 @@
     label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
     input,select.field{width:100%;border:1px solid #dce1e9;border-radius:11px;padding:11px 12px;outline:0;background:#fff}
     input:focus,select.field:focus{border-color:#3b82f6}
+    .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
     .btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700}
     .btn.secondary{background:#edf0f5;color:#394357}
@@ -168,11 +175,11 @@
     <div class="bar"><div class="fill" id="overallBar"></div></div>
   </section>
 
-  <!-- Khu vực Check-in nhanh Hôm Nay (Chỉ hiện khi đang xem tháng hiện tại) -->
+  <!-- Khu vực Check-in nhanh Hôm Nay -->
   <section class="today-box" id="todaySection">
     <div class="today-head">
       <div class="today-title" id="todayTitle">⚡ Chốt nhanh hôm nay</div>
-      <div class="today-hint">Chạm để hoàn thành • Bấm nút 🟡 ở thẻ dưới nếu dùng ngày nghỉ phép</div>
+      <div class="today-hint">Chạm để đánh dấu • Tự động quy đổi thông minh theo từng loại mục tiêu</div>
     </div>
     <div class="today-grid" id="todayGrid"></div>
   </section>
@@ -190,14 +197,27 @@
   <div class="modal">
     <h2 id="modalTitle">Thêm mục tiêu</h2>
     <label for="goalName">Tên mục tiêu</label>
-    <input id="goalName" placeholder="Ví dụ: Dậy lúc 5h30 sáng">
+    <input id="goalName" placeholder="Ví dụ: Đăng bài Facebook">
     <label for="goalIcon">Biểu tượng (Icon)</label>
     <input id="goalIcon" value="🎯" maxlength="4" placeholder="🎯">
     <label for="goalType">Kiểu theo dõi</label>
     <select class="field" id="goalType">
-      <option value="daily">Hàng ngày (Tính % theo số ngày đã trôi qua)</option>
-      <option value="weekly4">4 buổi / tuần (Tính theo số buổi đạt được)</option>
+      <option value="daily">Hàng ngày (Tích đạt mỗi ngày)</option>
+      <option value="weekly_min">Đạt tối thiểu X lần / tuần (VD: Tập 4 buổi, Đăng 4-5 bài)</option>
+      <option value="weekly_max">Giới hạn tối đa X lần / tuần (VD: Cai nước ngọt tối đa 1-2 chai)</option>
     </select>
+    <div id="weeklyTargetWrap" style="display:none">
+      <div class="field-row">
+        <div>
+          <label for="goalWeeklyTarget" id="weeklyTargetLabel">Chỉ tiêu / tuần</label>
+          <input type="number" id="goalWeeklyTarget" min="1" max="7" value="4">
+        </div>
+        <div>
+          <label for="goalUnit">Đơn vị đếm</label>
+          <input id="goalUnit" placeholder="buổi, bài, chai..." value="buổi">
+        </div>
+      </div>
+    </div>
     <div class="modal-actions">
       <button class="btn secondary" id="cancelModal">Hủy</button>
       <button class="btn primary" id="saveGoal">Lưu mục tiêu</button>
@@ -227,18 +247,32 @@
   const APP_USER = "default-user";
 
   const defaultGoals = [
-    {id:"goal_soda", name:"Hạn chế uống nước ngọt", icon:"🥤", type:"daily"},
-    {id:"goal_facebook", name:"Đăng bài Facebook", icon:"📱", type:"daily"},
-    {id:"goal_exercise", name:"Tập thể dục 4 buổi / tuần", icon:"🏃", type:"weekly4"}
+    {id:"goal_soda", name:"Cai nước ngọt (Tối đa 2 chai/tuần)", icon:"🥤", type:"weekly_max", weeklyTarget:2, unit:"chai"},
+    {id:"goal_facebook", name:"Đăng bài Facebook (4-5 bài/tuần)", icon:"📱", type:"weekly_min", weeklyTarget:4, unit:"bài"},
+    {id:"goal_exercise", name:"Tập thể dục 4 buổi / tuần", icon:"🏃", type:"weekly_min", weeklyTarget:4, unit:"buổi"}
   ];
 
   let goals = [];
   let records = {};
-  let prevMonthRecords = {}; // Để tính chuỗi streak nối tiếp từ tháng trước
+  let prevMonthRecords = {};
   let selectedDate = new Date();
   let editingId = null;
 
   const $ = id => document.getElementById(id);
+
+  // Chuẩn hóa kiểu mục tiêu (tương thích ngược với dữ liệu cũ)
+  function normalizeGoal(g){
+    if (g.type === "weekly4") {
+      return { ...g, type: "weekly_min", weeklyTarget: g.weeklyTarget || 4, unit: g.unit || "buổi" };
+    }
+    if (g.type === "weekly_min") {
+      return { ...g, weeklyTarget: Number(g.weeklyTarget) || 4, unit: g.unit || "lần" };
+    }
+    if (g.type === "weekly_max") {
+      return { ...g, weeklyTarget: Number(g.weeklyTarget) || 2, unit: g.unit || "lần" };
+    }
+    return { ...g, type: "daily" };
+  }
 
   function getMonthKey(dateObj){
     const y = dateObj.getFullYear();
@@ -262,27 +296,26 @@
     return sel < cur;
   }
 
-  // Số ngày đã trôi qua trong tháng đang xem (để tính Pace thực tế)
   function getElapsedDays(){
     const total = daysInMonth();
     if (isCurrentViewingMonth()) return new Date().getDate();
     if (isPastMonth()) return total;
-    return 0; // Tháng tương lai
+    return 0;
   }
 
   function showToast(text){
     const t=$("toast"); t.textContent=text; t.style.display="block";
-    clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>t.style.display="none",2400);
+    clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>t.style.display="none",2500);
   }
 
   async function loadGoals(){
     const snap = await getDocs(collection(db,"users",APP_USER,"goals"));
-    goals = snap.docs.map(d=>({id:d.id,...d.data()}));
+    goals = snap.docs.map(d => normalizeGoal({id:d.id,...d.data()}));
     if(!goals.length){
       for(const g of defaultGoals){
         await setDoc(doc(db,"users",APP_USER,"goals",g.id),g);
       }
-      goals=[...defaultGoals];
+      goals = defaultGoals.map(normalizeGoal);
     }
   }
 
@@ -291,17 +324,12 @@
     records={};
     snap.forEach(d=>records[d.id]=d.data());
 
-    // Tải thêm tháng trước để tính chuỗi Streak xuyên tháng
     const prevDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth()-1, 1);
     const prevSnap = await getDocs(collection(db,"users",APP_USER,"months",getMonthKey(prevDate),"records"));
     prevMonthRecords={};
     prevSnap.forEach(d=>prevMonthRecords[d.id]=d.data());
   }
 
-  // Trạng thái lưu trong Firestore:
-  // true -> Hoàn thành (✓)
-  // "freeze" -> Ngày nghỉ phép / miễn tử (🟡) - giữ nguyên chuỗi streak, không bị trừ điểm
-  // false / undefined -> Chưa làm
   async function toggleDay(goal, day, forceMode = null){
     const key = dateKey(day);
     const ref = doc(db,"users",APP_USER,"months",monthKey(),"records",key);
@@ -318,21 +346,23 @@
     await setDoc(ref, records[key], {merge:true});
 
     if (nextVal === true) {
-      showToast(`✅ Đã chốt "${goal.name}" ngày ${day}!`);
+      if (goal.type === "weekly_max") {
+        showToast(`🥤 Đã ghi nhận dùng 1 ${goal.unit} ngày ${day}`);
+      } else {
+        showToast(`✅ Đã chốt "${goal.name}" ngày ${day}!`);
+      }
     } else if (nextVal === "freeze") {
       showToast(`🟡 Đã bật ngày nghỉ phép (giữ chuỗi) cho ngày ${day}`);
     }
     render();
   }
 
-  // Tính chuỗi ngày liên tiếp (Streak) cho mục tiêu hàng ngày
   function calculateDailyStreak(goal){
     const now = new Date();
     const isCur = isCurrentViewingMonth();
     const maxDay = isCur ? now.getDate() : daysInMonth();
     let streak = 0;
 
-    // Nếu hôm nay chưa tick thì vẫn tính chuỗi tính đến hôm qua
     let startDay = maxDay;
     if (isCur) {
       const todayVal = records[dateKey(maxDay)]?.[goal.id];
@@ -344,11 +374,10 @@
     for (let d = startDay; d >= 1; d--) {
       const val = records[dateKey(d)]?.[goal.id];
       if (val === true) streak++;
-      else if (val === "freeze") continue; // Ngày nghỉ phép không làm đứt chuỗi
+      else if (val === "freeze") continue;
       else break;
     }
 
-    // Nếu chuỗi chạy xuyên sang đầu tháng, cộng tiếp từ cuối tháng trước
     if (startDay >= 1) {
       let connectedToFirst = true;
       for (let d = 1; d <= startDay; d++) {
@@ -383,7 +412,6 @@
       else if(val === "freeze") freezeCount++;
     }
 
-    // Mẫu số là số ngày đã trôi qua trừ đi số ngày nghỉ phép hợp lệ
     const effectiveDenominator = Math.max(1, elapsed - freezeCount);
     const pct = elapsed === 0 ? 0 : Math.min(100, Math.round((done / effectiveDenominator) * 100));
     const streak = calculateDailyStreak(goal);
@@ -391,49 +419,99 @@
     return {done, freezeCount, total, elapsed, pct, streak};
   }
 
-  function exerciseStats(goal){
+  // Tính toán cho cả mục tiêu Tối thiểu / tuần (weekly_min) và Giới hạn tối đa / tuần (weekly_max)
+  function weeklyStats(goal){
     const total = daysInMonth();
     const elapsed = getElapsedDays();
-    let done = 0;
+    const isCur = isCurrentViewingMonth();
+    const todayNum = new Date().getDate();
+    const baseTarget = Number(goal.weeklyTarget) || 4;
+    const isMaxMode = goal.type === "weekly_max";
+
+    let totalCount = 0;
     for(let d=1; d<=total; d++){
-      if(records[dateKey(d)]?.[goal.id] === true) done++;
+      if(records[dateKey(d)]?.[goal.id] === true) totalCount++;
     }
 
     const weeks = [];
-    let weekDone = 0;
+    let weekCountVal = 0;
     let weekDays = 0;
+    let elapsedDaysInWeek = 0;
+    let startDay = 1;
 
     for(let d=1; d<=total; d++){
       const date = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), d);
       const mondayIndex = (date.getDay()+6)%7;
       if(mondayIndex === 0 && d !== 1){
-        weeks.push({done: weekDone, days: weekDays});
-        weekDone = 0;
+        weeks.push({count: weekCountVal, days: weekDays, elapsedDays: elapsedDaysInWeek, startDay, endDay: d-1});
+        weekCountVal = 0;
         weekDays = 0;
+        elapsedDaysInWeek = 0;
+        startDay = d;
       }
       weekDays++;
-      if(records[dateKey(d)]?.[goal.id] === true) weekDone++;
+      if (!isCur || d <= todayNum) elapsedDaysInWeek++;
+      if(records[dateKey(d)]?.[goal.id] === true) weekCountVal++;
     }
-    weeks.push({done: weekDone, days: weekDays});
+    weeks.push({count: weekCountVal, days: weekDays, elapsedDays: elapsedDaysInWeek, startDay, endDay: total});
 
-    // Mục tiêu tuần tỉ lệ thuận nếu tuần lẻ đầu/cuối tháng ít hơn 5 ngày
-    const enrichedWeeks = weeks.map(w => {
-      const target = w.days >= 5 ? 4 : Math.max(1, Math.round((w.days / 7) * 4));
-      return { ...w, target, isOk: w.done >= target };
+    let currentWeekObj = null;
+
+    const enrichedWeeks = weeks.map((w, idx) => {
+      // Chia tỉ lệ chỉ tiêu cho tuần lẻ đầu/cuối tháng (< 5 ngày)
+      const target = w.days >= 5 ? baseTarget : Math.max(1, Math.round((w.days / 7) * baseTarget));
+      const isCurrentW = isCur && todayNum >= w.startDay && todayNum <= w.endDay;
+      const isFutureW = isCur && w.startDay > todayNum;
+
+      let isOk = false;
+      let isOver = false;
+      if (isMaxMode) {
+        isOver = w.count > target;
+        isOk = !isFutureW && !isOver;
+      } else {
+        isOk = w.count >= target;
+      }
+
+      const item = { ...w, weekIndex: idx + 1, target, isOk, isOver, isCurrentW, isFutureW };
+      if (isCurrentW) currentWeekObj = item;
+      return item;
     });
 
-    const achieved = enrichedWeeks.filter(w => w.isOk).length;
-    // Tính % theo tiến độ thực tế: trung bình 4 buổi / 7 ngày
-    const expectedSessions = elapsed === 0 ? 0 : Math.max(1, Math.round((elapsed / 7) * 4));
-    const pct = elapsed === 0 ? 0 : Math.min(100, Math.round((done / expectedSessions) * 100));
+    const activeWeeks = enrichedWeeks.filter(w => !w.isFutureW);
+    const achieved = activeWeeks.filter(w => w.isOk).length;
 
-    return {done, total, elapsed, expectedSessions, pct, weeks: enrichedWeeks, weekCount: enrichedWeeks.length, achieved};
+    let pct = 0;
+    if (elapsed === 0) {
+      pct = 0;
+    } else if (isMaxMode) {
+      // Với mục tiêu hạn chế (tối đa X chai/tuần): mặc định 100%, chỉ bị trừ điểm khi vượt hạn mức
+      const overWeeks = activeWeeks.filter(w => w.isOver).length;
+      const totalOverItems = activeWeeks.reduce((acc, w) => acc + Math.max(0, w.count - w.target), 0);
+      pct = activeWeeks.length === 0 ? 100 : Math.max(0, Math.round(100 - (totalOverItems * 20) - (overWeeks * 10)));
+    } else {
+      // Với mục tiêu tối thiểu (4-5 bài/tuần, 4 buổi/tuần): tính theo nhịp độ ngày đã qua
+      const expectedSessions = Math.max(1, Math.round((elapsed / 7) * baseTarget));
+      pct = Math.min(100, Math.round((totalCount / expectedSessions) * 100));
+    }
+
+    return {
+      totalCount,
+      total,
+      elapsed,
+      baseTarget,
+      pct,
+      weeks: enrichedWeeks,
+      activeWeekCount: activeWeeks.length,
+      achieved,
+      currentWeek: currentWeekObj,
+      isMaxMode
+    };
   }
 
   function overall(){
     if(!goals.length) return 0;
     let sum = 0;
-    goals.forEach(g => sum += g.type === "weekly4" ? exerciseStats(g).pct : dailyStats(g).pct);
+    goals.forEach(g => sum += (g.type === "weekly_min" || g.type === "weekly_max") ? weeklyStats(g).pct : dailyStats(g).pct);
     return Math.round(sum / goals.length);
   }
 
@@ -463,20 +541,50 @@
       const val = records[key]?.[g.id];
       const isDone = val === true;
       const isFreeze = val === "freeze";
-      const subText = g.type === "weekly4"
-        ? `Tuần này: ${exerciseStats(g).done} buổi cả tháng`
-        : `Chuỗi hiện tại: 🔥 ${calculateDailyStreak(g)} ngày`;
+
+      let subText = "";
+      let itemClass = "";
+      let checkIcon = "";
+
+      if (g.type === "weekly_max") {
+        const ws = weeklyStats(g);
+        const curCount = ws.currentWeek ? ws.currentWeek.count : 0;
+        const curTarget = ws.currentWeek ? ws.currentWeek.target : g.weeklyTarget;
+        const remain = curTarget - curCount;
+        itemClass = isDone ? "limit-used" : "";
+        checkIcon = isDone ? "+1" : "";
+        if (isDone) {
+          subText = `Hôm nay đã uống • Tuần này: ${curCount}/${curTarget} ${g.unit}`;
+        } else if (remain > 0) {
+          subText = `Tuần này: ${curCount}/${curTarget} ${g.unit} (Còn hạn mức ${remain} ${g.unit})`;
+        } else if (remain === 0) {
+          subText = `Tuần này: ${curCount}/${curTarget} ${g.unit} (Đã chạm trần tuần!)`;
+        } else {
+          subText = `⚠️ Tuần này đã vượt mức (${curCount}/${curTarget} ${g.unit})`;
+        }
+      } else if (g.type === "weekly_min") {
+        const ws = weeklyStats(g);
+        const curCount = ws.currentWeek ? ws.currentWeek.count : 0;
+        const curTarget = ws.currentWeek ? ws.currentWeek.target : g.weeklyTarget;
+        itemClass = isDone ? "done" : "";
+        checkIcon = isDone ? "✓" : "";
+        subText = `Tuần này: ${curCount}/${curTarget} ${g.unit} ${curCount >= curTarget ? "🎉 Đạt KPI tuần" : ""}`;
+      } else {
+        itemClass = isDone ? "done" : (isFreeze ? "freeze" : "");
+        checkIcon = isDone ? "✓" : (isFreeze ? "🟡" : "");
+        subText = isFreeze ? "🟡 Đang dùng ngày nghỉ phép" : `Chuỗi hiện tại: 🔥 ${calculateDailyStreak(g)} ngày`;
+      }
 
       return `
-        <button class="today-item ${isDone ? 'done' : ''} ${isFreeze ? 'freeze' : ''}" data-today-goal="${g.id}">
+        <button class="today-item ${itemClass}" data-today-goal="${g.id}">
           <div class="today-item-left">
             <span class="today-icon">${escapeHtml(g.icon || "🎯")}</span>
             <div style="min-width:0">
               <div class="today-name">${escapeHtml(g.name)}</div>
-              <div class="today-streak">${isFreeze ? "🟡 Đang dùng ngày nghỉ phép" : subText}</div>
+              <div class="today-streak">${subText}</div>
             </div>
           </div>
-          <div class="today-check">${isDone ? "✓" : isFreeze ? "🟡" : ""}</div>
+          <div class="today-check">${checkIcon}</div>
         </button>
       `;
     }).join("");
@@ -526,7 +634,7 @@
     }
 
     cards.innerHTML = goals.map(goal => {
-      if(goal.type === "weekly4") return renderExercise(goal);
+      if(goal.type === "weekly_min" || goal.type === "weekly_max") return renderWeeklyCard(goal);
       const s = dailyStats(goal);
       const streakClass = s.streak > 0 ? "streak-pill" : "streak-pill zero";
 
@@ -573,17 +681,73 @@
     cards.querySelectorAll(".delete").forEach(b => b.addEventListener("click", () => removeGoal(b.dataset.id)));
   }
 
-  function renderExercise(goal){
-    const s = exerciseStats(goal);
+  function renderWeeklyCard(goal){
+    const s = weeklyStats(goal);
+    const unit = escapeHtml(goal.unit || "lần");
+
+    if (s.isMaxMode) {
+      // Giao diện riêng cho mục tiêu GIẢM DẦN / GIỚI HẠN TỐI ĐA (VD: Cai nước ngọt <= 2 chai/tuần)
+      const curW = s.currentWeek;
+      const curRemain = curW ? Math.max(0, curW.target - curW.count) : goal.weeklyTarget;
+      const pillClass = (curW && curW.isOver) ? "streak-pill" : "streak-pill good";
+      const pillText = curW
+        ? (curW.isOver ? `⚠️ Tuần này vượt ${curW.count - curW.target} ${unit}` : `🛡️ Tuần này còn hạn mức ${curRemain}/${curW.target} ${unit}`)
+        : `🛡️ Tối đa ${goal.weeklyTarget} ${unit}/tuần`;
+
+      return `
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <div class="goal-title-row">
+                <div class="goal-name">${escapeHtml(goal.icon||"🥤")} ${escapeHtml(goal.name)}</div>
+                <span class="${pillClass}">${pillText}</span>
+              </div>
+              <div class="goal-type">Chế độ giảm dần: Hạn mức tối đa <strong>${goal.weeklyTarget} ${unit}/tuần</strong> (Bấm vào ô ngày nếu hôm đó có uống)</div>
+            </div>
+            <div class="actions">
+              <button class="icon-btn edit" data-id="${goal.id}" title="Sửa">✏️</button>
+              <button class="icon-btn delete" data-id="${goal.id}" title="Xóa">🗑️</button>
+            </div>
+          </div>
+          <div class="stats">
+            <span>Đã dùng cả tháng: <strong>${s.totalCount} ${unit}</strong> • Giữ chuẩn: <strong>${s.achieved}/${s.activeWeekCount} tuần</strong></span>
+            <strong>${s.pct}%</strong>
+          </div>
+          <div class="bar"><div class="fill" style="width:${s.pct}%;background:${s.pct>=80?'#10b981':s.pct>=50?'#f59e0b':'#ef4444'}"></div></div>
+          <div class="week-grid">
+            ${s.weeks.map(w => {
+              const statusIcon = w.isFutureW ? "🗓️" : (w.isOver ? "⚠️" : "✅");
+              const cardCls = w.isFutureW ? "" : (w.isOver ? "over" : "ok");
+              return `<div class="week ${cardCls}"><b>Tuần ${w.weekIndex} ${statusIcon}</b><span>Đã dùng: ${w.count}/${w.target} ${unit}</span></div>`;
+            }).join("")}
+          </div>
+          <div class="calendar">
+            ${["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="day-label">${x}</div>`).join("")}
+            ${buildCalendarCells(goal)}
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:#fafbfc;border:1px solid #e3e7ef"></i> Không uống (Tốt)</span>
+            <span><i class="dot" style="background:#fef2f2;border:1px solid #fca5a5"></i> Có uống 1 ${unit}</span>
+            <span><i class="dot" style="border:2px solid #3b82f6"></i> Hôm nay</span>
+          </div>
+        </section>`;
+    }
+
+    // Giao diện cho mục tiêu TỐI THIỂU / TUẦN (VD: Tập 4 buổi/tuần, Đăng 4-5 bài Facebook/tuần)
+    const curW = s.currentWeek;
+    const pillText = curW
+      ? `📅 Tuần này: ${curW.count}/${curW.target} ${unit}`
+      : `💪 Tổng ${s.totalCount} ${unit} tháng này`;
+
     return `
       <section class="card">
         <div class="card-head">
           <div>
             <div class="goal-title-row">
               <div class="goal-name">${escapeHtml(goal.icon||"🏃")} ${escapeHtml(goal.name)}</div>
-              <span class="streak-pill ${s.done>0?'':'zero'}">💪 ${s.done} buổi tháng này</span>
+              <span class="streak-pill ${s.totalCount>0?'good':'zero'}">${pillText}</span>
             </div>
-            <div class="goal-type">Mục tiêu: đạt ít nhất 4 buổi/tuần (tự chia tỉ lệ cho tuần lẻ đầu/cuối tháng)</div>
+            <div class="goal-type">Mục tiêu: đạt ít nhất <strong>${goal.weeklyTarget} ${unit}/tuần</strong> (tự chia tỉ lệ cho tuần lẻ đầu/cuối tháng)</div>
           </div>
           <div class="actions">
             <button class="icon-btn edit" data-id="${goal.id}" title="Sửa">✏️</button>
@@ -591,12 +755,15 @@
           </div>
         </div>
         <div class="stats">
-          <span>Nhịp độ thực tế: <strong>${s.done}/${s.expectedSessions} buổi</strong> • Đạt chuẩn: <strong>${s.achieved}/${s.weekCount} tuần</strong></span>
+          <span>Tổng thực hiện: <strong>${s.totalCount} ${unit}</strong> • Đạt chuẩn: <strong>${s.achieved}/${s.activeWeekCount} tuần</strong></span>
           <strong>${s.pct}%</strong>
         </div>
         <div class="bar"><div class="fill" style="width:${s.pct}%;background:${s.pct>=80?'#10b981':'#182033'}"></div></div>
         <div class="week-grid">
-          ${s.weeks.map((w,i)=>`<div class="week ${w.isOk?"ok":""}"><b>Tuần ${i+1} ${w.isOk?"✅":"⏳"}</b><span>${w.done}/${w.target} buổi (${w.days} ngày)</span></div>`).join("")}
+          ${s.weeks.map(w => {
+            const statusIcon = w.isFutureW ? "🗓️" : (w.isOk ? "✅" : "⏳");
+            return `<div class="week ${w.isOk?"ok":""}"><b>Tuần ${w.weekIndex} ${statusIcon}</b><span>${w.count}/${w.target} ${unit} (${w.days} ngày)</span></div>`;
+          }).join("")}
         </div>
         <div class="calendar">
           ${["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="day-label">${x}</div>`).join("")}
@@ -611,6 +778,7 @@
     const offset = (first.getDay()+6)%7;
     const today = new Date();
     const isCurMonth = isCurrentViewingMonth();
+    const isMaxMode = goal.type === "weekly_max";
     let cells = "";
 
     for(let i=0; i<offset; i++) cells += '<div class="day empty"></div>';
@@ -622,10 +790,22 @@
       const isFuture = isCurMonth && d > today.getDate();
 
       let label = d;
-      if (isDone) label = "✓";
-      else if (isFreeze) label = "🟡";
+      let statusCls = "";
 
-      cells += `<button class="day ${isDone?"done":""} ${isFreeze?"freeze":""} ${isToday?"today":""} ${isFuture?"future":""}" data-goal="${goal.id}" data-day="${d}">${label}</button>`;
+      if (isDone) {
+        if (isMaxMode) {
+          label = "🥤";
+          statusCls = "limit-used";
+        } else {
+          label = "✓";
+          statusCls = "done";
+        }
+      } else if (isFreeze) {
+        label = "🟡";
+        statusCls = "freeze";
+      }
+
+      cells += `<button class="day ${statusCls} ${isToday?"today":""} ${isFuture?"future":""}" data-goal="${goal.id}" data-day="${d}">${label}</button>`;
     }
     return cells;
   }
@@ -633,6 +813,22 @@
   function escapeHtml(s){
     return String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));
   }
+
+  function updateModalFieldsVisibility(){
+    const type = $("goalType").value;
+    const wrap = $("weeklyTargetWrap");
+    if (type === "weekly_min") {
+      wrap.style.display = "block";
+      $("weeklyTargetLabel").textContent = "Tối thiểu bao nhiêu / tuần";
+    } else if (type === "weekly_max") {
+      wrap.style.display = "block";
+      $("weeklyTargetLabel").textContent = "Tối đa bao nhiêu / tuần";
+    } else {
+      wrap.style.display = "none";
+    }
+  }
+
+  $("goalType").onchange = updateModalFieldsVisibility;
 
   function openModal(id=null){
     editingId = id;
@@ -642,9 +838,16 @@
       $("goalName").value = g.name;
       $("goalIcon").value = g.icon||"🎯";
       $("goalType").value = g.type||"daily";
+      $("goalWeeklyTarget").value = g.weeklyTarget || 4;
+      $("goalUnit").value = g.unit || "buổi";
     }else{
-      $("goalName").value=""; $("goalIcon").value="🎯"; $("goalType").value="daily";
+      $("goalName").value="";
+      $("goalIcon").value="🎯";
+      $("goalType").value="daily";
+      $("goalWeeklyTarget").value=4;
+      $("goalUnit").value="lần";
     }
+    updateModalFieldsVisibility();
     $("modalWrap").style.display="flex";
     $("goalName").focus();
   }
@@ -656,15 +859,25 @@
   $("saveGoal").onclick = async () => {
     const name = $("goalName").value.trim();
     if(!name){alert("Vui lòng nhập tên mục tiêu.");return}
-    const data = {name, icon:$("goalIcon").value.trim()||"🎯", type:$("goalType").value};
+    const type = $("goalType").value;
+    const data = {
+      name,
+      icon: $("goalIcon").value.trim() || "🎯",
+      type
+    };
+    if (type === "weekly_min" || type === "weekly_max") {
+      data.weeklyTarget = Math.max(1, Math.min(7, Number($("goalWeeklyTarget").value) || 1));
+      data.unit = $("goalUnit").value.trim() || "lần";
+    }
+
     if(editingId){
       await setDoc(doc(db,"users",APP_USER,"goals",editingId),data,{merge:true});
-      goals = goals.map(g=>g.id===editingId?{...g,...data}:g);
+      goals = goals.map(g=>g.id===editingId?normalizeGoal({...g,...data}):g);
       showToast("Đã cập nhật mục tiêu");
     }else{
       const id = "goal_"+Date.now();
       await setDoc(doc(db,"users",APP_USER,"goals",id),data);
-      goals.push({id,...data});
+      goals.push(normalizeGoal({id,...data}));
       showToast("Đã thêm mục tiêu mới");
     }
     $("modalWrap").style.display="none"; render();
