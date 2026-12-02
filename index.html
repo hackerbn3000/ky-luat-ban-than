@@ -3,74 +3,131 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kỷ luật bản thân</title>
+  <title>Kỷ luật bản thân Pro</title>
+
+  <!-- Cấu hình PWA để cài trực tiếp ra màn hình chính điện thoại -->
+  <meta name="theme-color" content="#182033">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Kỷ Luật">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href='data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22K%E1%BB%B7%20Lu%E1%BA%ADt%20B%E1%BA%A3n%20Th%C3%A2n%22%2C%22short_name%22%3A%22K%E1%BB%B7%20Lu%E1%BA%ADt%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f5f7fb%22%2C%22theme_color%22%3A%22%23182033%22%7D'>
+
   <style>
     *{box-sizing:border-box}
     body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f7fb;color:#182033}
     button,input,select{font:inherit}
     button{cursor:pointer}
-    .app{max-width:1100px;margin:auto;padding:28px 18px 50px}
-    header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
-    h1{margin:0;font-size:30px}
-    .sub{color:#697386;margin-top:5px}
-    .month{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e5e9f2;border-radius:14px;padding:7px 10px}
-    .month button{border:0;background:transparent;font-size:20px;width:32px;height:32px;border-radius:9px}
+    .app{max-width:1100px;margin:auto;padding:24px 16px 60px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+    h1{margin:0;font-size:28px;letter-spacing:-0.02em}
+    .sub{color:#697386;margin-top:4px;font-size:14px}
+    .header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .month{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e5e9f2;border-radius:14px;padding:6px 10px}
+    .month button{border:0;background:transparent;font-size:20px;width:30px;height:30px;border-radius:9px}
     .month button:hover{background:#f0f3f8}
     .month select{border:0;background:transparent;font-weight:700;outline:0}
-    .summary{background:#182033;color:white;border-radius:22px;padding:24px;margin-bottom:22px;box-shadow:0 12px 30px rgba(24,32,51,.12)}
-    .summary-top{display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .summary-title{font-size:14px;opacity:.75}
-    .overall{font-size:44px;font-weight:800;margin-top:2px}
-    .bar{height:11px;background:#e8ecf3;border-radius:99px;overflow:hidden;margin-top:15px}
+    .tool-btn{border:1px solid #e5e9f2;background:#fff;color:#394357;border-radius:12px;padding:8px 12px;font-size:13px;font-weight:650;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+    .tool-btn:hover{background:#eef2f7;border-color:#d4dce8}
+
+    /* Summary Card */
+    .summary{background:linear-gradient(135deg,#182033 0%,#24314d 100%);color:white;border-radius:22px;padding:22px 24px;margin-bottom:20px;box-shadow:0 12px 30px rgba(24,32,51,.14)}
+    .summary-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+    .summary-title{font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.75;text-transform:uppercase}
+    .overall-row{display:flex;align-items:baseline;gap:12px;margin-top:4px;flex-wrap:wrap}
+    .overall{font-size:44px;font-weight:800;line-height:1}
+    .pace-badge{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);color:#e2e8f0}
+    .pace-badge.great{background:rgba(16,185,129,.25);color:#6ee7b7}
+    .pace-badge.warn{background:rgba(245,158,11,.25);color:#fcd34d}
+    .summary-meta{text-align:right;font-size:13px;opacity:.85}
+    .bar{height:11px;background:#e8ecf3;border-radius:99px;overflow:hidden;margin-top:16px}
     .summary .bar{background:rgba(255,255,255,.16)}
-    .fill{height:100%;width:0%;background:#fff;border-radius:99px;transition:width .3s}
+    .fill{height:100%;width:0%;background:#10b981;border-radius:99px;transition:width .35s ease}
+
+    /* Today Quick Check-in */
+    .today-box{background:#fff;border:1.5px solid #dbe4f3;border-radius:20px;padding:18px 20px;margin-bottom:22px;box-shadow:0 8px 24px rgba(59,130,246,.06)}
+    .today-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .today-title{font-size:16px;font-weight:800;color:#182033;display:flex;align-items:center;gap:8px}
+    .today-hint{font-size:12px;color:#697386}
+    .today-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+    .today-item{border:1.5px solid #e5e9f2;background:#f9fafc;border-radius:14px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:all .15s;text-align:left}
+    .today-item:hover{border-color:#b8c4d9;transform:translateY(-1px)}
+    .today-item:active{transform:scale(0.98)}
+    .today-item.done{background:#182033;border-color:#182033;color:#fff}
+    .today-item.freeze{background:#fffbeb;border-color:#f59e0b;color:#92400e}
+    .today-item-left{display:flex;align-items:center;gap:10px;min-width:0}
+    .today-icon{font-size:22px;shrink:0}
+    .today-name{font-weight:750;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .today-streak{font-size:11px;opacity:.75;margin-top:2px}
+    .today-check{width:28px;height:28px;border-radius:9px;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;shrink:0;background:#fff;color:#182033}
+    .today-item.done .today-check{background:#10b981;border-color:#10b981;color:#fff}
+    .today-item.freeze .today-check{background:#f59e0b;border-color:#f59e0b;color:#fff}
+
+    /* Cards */
     .cards{display:grid;gap:16px}
-    .card{background:#fff;border:1px solid #e5e9f2;border-radius:20px;padding:20px;box-shadow:0 7px 22px rgba(24,32,51,.05)}
+    .card{background:#fff;border:1px solid #e5e9f2;border-radius:20px;padding:20px;box-shadow:0 7px 22px rgba(24,32,51,.04)}
     .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-    .goal-name{font-size:19px;font-weight:750}
+    .goal-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .goal-name{font-size:19px;font-weight:800}
+    .streak-pill{font-size:12px;font-weight:750;padding:3px 9px;border-radius:99px;background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+    .streak-pill.zero{background:#f1f5f9;color:#64748b;border-color:#e2e8f0}
     .goal-type{font-size:12px;color:#7b8496;margin-top:4px}
-    .actions{display:flex;gap:5px}
-    .icon-btn{border:0;background:#f1f3f7;border-radius:9px;width:34px;height:34px}
+    .actions{display:flex;gap:6px;align-items:center}
+    .freeze-btn{border:1px solid #fde68a;background:#fffbeb;color:#b45309;border-radius:9px;padding:6px 10px;font-size:12px;font-weight:700}
+    .freeze-btn:hover{background:#fef3c7}
+    .icon-btn{border:0;background:#f1f3f7;border-radius:9px;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
     .icon-btn:hover{background:#e5e9f0}
-    .stats{display:flex;justify-content:space-between;margin-top:16px;font-size:14px;color:#657084}
+    .stats{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#657084;flex-wrap:wrap;gap:6px}
     .stats strong{color:#182033}
+
+    /* Calendar Grid */
     .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
-    .day-label{text-align:center;font-size:11px;color:#8992a3;padding-bottom:2px}
-    .day{border:1px solid #e3e7ef;background:#fafbfc;min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#697386;position:relative;transition:all 0.15s ease}
+    .day-label{text-align:center;font-size:11px;font-weight:700;color:#8992a3;padding-bottom:2px}
+    .day{border:1px solid #e3e7ef;background:#fafbfc;min-height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:650;color:#697386;position:relative;transition:all 0.12s ease;user-select:none}
     .day.done{background:#182033;color:#fff;border-color:#182033}
+    .day.freeze{background:#fef3c7;color:#b45309;border-color:#f59e0b}
+    .day.future{opacity:.55}
     .day.empty{visibility:hidden}
-    .day:not(.empty):hover{transform:translateY(-1px);border-color:#aab2c1}
-    .day:active{transform:scale(0.95)}
-    .day.today{outline:2px solid #3b82f6;outline-offset:1px;font-weight:800}
-    .week-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-top:14px}
-    .week{border:1px solid #e5e9f2;border-radius:12px;padding:12px;background:#fafbfc}
+    .day:not(.empty):hover{transform:translateY(-1px);border-color:#94a3b8}
+    .day:active{transform:scale(0.94)}
+    .day.today{outline:2.5px solid #3b82f6;outline-offset:1px;font-weight:800}
+
+    .week-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}
+    .week{border:1px solid #e5e9f2;border-radius:12px;padding:11px 12px;background:#fafbfc}
     .week b{display:block;font-size:13px}
     .week span{font-size:12px;color:#6d7789}
-    .week.ok{background:#edf5ed;border-color:#b8d2b8}
-    .add{width:100%;margin-top:16px;border:2px dashed #cdd3de;background:transparent;border-radius:17px;padding:16px;font-weight:750;color:#566175}
-    .add:hover{background:#fff;border-color:#9ca6b7}
+    .week.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+    .week.ok span{color:#047857}
+
+    .legend{display:flex;gap:14px;font-size:11px;color:#7b8496;margin-top:12px;flex-wrap:wrap}
+    .legend span{display:inline-flex;align-items:center;gap:5px}
+    .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+
+    .add{width:100%;margin-top:18px;border:2px dashed #cdd3de;background:transparent;border-radius:17px;padding:16px;font-weight:750;color:#566175;transition:all .15s}
+    .add:hover{background:#fff;border-color:#9ca6b7;color:#182033}
     .empty-state{text-align:center;padding:35px;color:#737d8e}
-    .modal-wrap{position:fixed;inset:0;background:rgba(10,15,25,.45);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
-    .modal{background:#fff;border-radius:20px;width:min(470px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
-    .modal h2{margin:0 0 18px}
-    label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px}
+
+    /* Modal */
+    .modal-wrap{position:fixed;inset:0;background:rgba(10,15,25,.5);display:none;align-items:center;justify-content:center;padding:18px;z-index:20;backdrop-filter:blur(2px)}
+    .modal{background:#fff;border-radius:20px;width:min(470px,100%);padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.22)}
+    .modal h2{margin:0 0 14px;font-size:20px}
+    label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}
     input,select.field{width:100%;border:1px solid #dce1e9;border-radius:11px;padding:11px 12px;outline:0;background:#fff}
-    input:focus,select.field:focus{border-color:#7b879b}
+    input:focus,select.field:focus{border-color:#3b82f6}
     .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
-    .btn{border:0;border-radius:11px;padding:10px 15px;font-weight:700}
+    .btn{border:0;border-radius:11px;padding:10px 16px;font-weight:700}
     .btn.secondary{background:#edf0f5;color:#394357}
     .btn.primary{background:#182033;color:#fff}
-    .toast{position:fixed;right:18px;bottom:18px;background:#182033;color:#fff;padding:12px 16px;border-radius:12px;display:none;z-index:20}
+    .toast{position:fixed;right:18px;bottom:18px;background:#182033;color:#fff;padding:12px 16px;border-radius:12px;display:none;z-index:30;font-size:13px;font-weight:600;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+
     @media(max-width:700px){
-      .app{padding:20px 12px 40px}
+      .app{padding:18px 12px 45px}
       header{align-items:flex-start;flex-direction:column}
-      .month{width:100%;justify-content:space-between}
-      .summary-top{align-items:flex-end}
-      h1{font-size:25px}
+      .header-right{width:100%;justify-content:space-between}
+      .month{flex:1;justify-content:space-between}
+      h1{font-size:24px}
       .overall{font-size:38px}
       .calendar{gap:4px}
       .day{min-height:38px;border-radius:8px;font-size:13px}
-      .week-grid{grid-template-columns:repeat(2,1fr)}
     }
   </style>
 </head>
@@ -79,48 +136,71 @@
   <header>
     <div>
       <h1>🎯 Kỷ luật bản thân</h1>
-      <div class="sub">Theo dõi từng ngày, tiến bộ từng tháng.</div>
+      <div class="sub">Chạm 1 giây mỗi ngày — Giữ nhịp độ bền bỉ.</div>
     </div>
-    <div class="month">
-      <button id="prevMonth">‹</button>
-      <select id="monthSelect"></select>
-      <button id="nextMonth">›</button>
+    <div class="header-right">
+      <div class="month">
+        <button id="prevMonth" title="Tháng trước">‹</button>
+        <select id="monthSelect"></select>
+        <button id="nextMonth" title="Tháng sau">›</button>
+      </div>
+      <button class="tool-btn" id="exportBtn" title="Tải file sao lưu JSON">📥 Backup</button>
+      <button class="tool-btn" id="importBtn" title="Khôi phục từ file JSON">📤 Khôi phục</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
     </div>
   </header>
 
+  <!-- Tổng quan tiến độ thực tế -->
   <section class="summary">
     <div class="summary-top">
       <div>
-        <div class="summary-title">TIẾN ĐỘ TỔNG THÁNG</div>
-        <div class="overall" id="overallPercent">0%</div>
+        <div class="summary-title" id="summaryTitle">PHONG ĐỘ TÍNH ĐẾN HÔM NAY</div>
+        <div class="overall-row">
+          <div class="overall" id="overallPercent">0%</div>
+          <div class="pace-badge" id="paceBadge">Đang tính toán...</div>
+        </div>
       </div>
-      <div id="monthLabel" style="opacity:.75;font-size:14px"></div>
+      <div class="summary-meta">
+        <div id="monthLabel" style="font-weight:700;font-size:15px"></div>
+        <div id="dayProgressLabel" style="margin-top:4px;opacity:.8"></div>
+      </div>
     </div>
     <div class="bar"><div class="fill" id="overallBar"></div></div>
   </section>
 
+  <!-- Khu vực Check-in nhanh Hôm Nay (Chỉ hiện khi đang xem tháng hiện tại) -->
+  <section class="today-box" id="todaySection">
+    <div class="today-head">
+      <div class="today-title" id="todayTitle">⚡ Chốt nhanh hôm nay</div>
+      <div class="today-hint">Chạm để hoàn thành • Bấm nút 🟡 ở thẻ dưới nếu dùng ngày nghỉ phép</div>
+    </div>
+    <div class="today-grid" id="todayGrid"></div>
+  </section>
+
+  <!-- Danh sách thẻ mục tiêu -->
   <main id="cards" class="cards">
     <div class="empty-state">Đang tải dữ liệu...</div>
   </main>
 
-  <button class="add" id="addGoal">＋ Thêm mục tiêu</button>
+  <button class="add" id="addGoal">＋ Thêm mục tiêu mới</button>
 </div>
 
+<!-- Modal Thêm/Sửa Mục Tiêu -->
 <div class="modal-wrap" id="modalWrap">
   <div class="modal">
     <h2 id="modalTitle">Thêm mục tiêu</h2>
     <label for="goalName">Tên mục tiêu</label>
-    <input id="goalName" placeholder="Ví dụ: Đọc sách 30 phút/ngày">
-    <label for="goalIcon">Icon</label>
+    <input id="goalName" placeholder="Ví dụ: Dậy lúc 5h30 sáng">
+    <label for="goalIcon">Biểu tượng (Icon)</label>
     <input id="goalIcon" value="🎯" maxlength="4" placeholder="🎯">
     <label for="goalType">Kiểu theo dõi</label>
     <select class="field" id="goalType">
-      <option value="daily">Hàng ngày</option>
-      <option value="weekly4">4 buổi / tuần</option>
+      <option value="daily">Hàng ngày (Tính % theo số ngày đã trôi qua)</option>
+      <option value="weekly4">4 buổi / tuần (Tính theo số buổi đạt được)</option>
     </select>
     <div class="modal-actions">
       <button class="btn secondary" id="cancelModal">Hủy</button>
-      <button class="btn primary" id="saveGoal">Lưu</button>
+      <button class="btn primary" id="saveGoal">Lưu mục tiêu</button>
     </div>
   </div>
 </div>
@@ -154,21 +234,45 @@
 
   let goals = [];
   let records = {};
+  let prevMonthRecords = {}; // Để tính chuỗi streak nối tiếp từ tháng trước
   let selectedDate = new Date();
   let editingId = null;
 
   const $ = id => document.getElementById(id);
-  const monthKey = () => {
-    const y = selectedDate.getFullYear();
-    const m = String(selectedDate.getMonth()+1).padStart(2,"0");
+
+  function getMonthKey(dateObj){
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth()+1).padStart(2,"0");
     return `${y}-${m}`;
-  };
-  const daysInMonth = () => new Date(selectedDate.getFullYear(), selectedDate.getMonth()+1, 0).getDate();
+  }
+
+  const monthKey = () => getMonthKey(selectedDate);
+  const daysInMonth = (dateObj = selectedDate) => new Date(dateObj.getFullYear(), dateObj.getMonth()+1, 0).getDate();
   const dateKey = day => `${monthKey()}-${String(day).padStart(2,"0")}`;
+
+  function isCurrentViewingMonth(){
+    const now = new Date();
+    return now.getFullYear() === selectedDate.getFullYear() && now.getMonth() === selectedDate.getMonth();
+  }
+
+  function isPastMonth(){
+    const now = new Date();
+    const sel = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+    const cur = new Date(now.getFullYear(), now.getMonth(), 1);
+    return sel < cur;
+  }
+
+  // Số ngày đã trôi qua trong tháng đang xem (để tính Pace thực tế)
+  function getElapsedDays(){
+    const total = daysInMonth();
+    if (isCurrentViewingMonth()) return new Date().getDate();
+    if (isPastMonth()) return total;
+    return 0; // Tháng tương lai
+  }
 
   function showToast(text){
     const t=$("toast"); t.textContent=text; t.style.display="block";
-    clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>t.style.display="none",2200);
+    clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>t.style.display="none",2400);
   }
 
   async function loadGoals(){
@@ -186,141 +290,342 @@
     const snap = await getDocs(collection(db,"users",APP_USER,"months",monthKey(),"records"));
     records={};
     snap.forEach(d=>records[d.id]=d.data());
+
+    // Tải thêm tháng trước để tính chuỗi Streak xuyên tháng
+    const prevDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth()-1, 1);
+    const prevSnap = await getDocs(collection(db,"users",APP_USER,"months",getMonthKey(prevDate),"records"));
+    prevMonthRecords={};
+    prevSnap.forEach(d=>prevMonthRecords[d.id]=d.data());
   }
 
-  async function toggleDay(goal, day){
-    const key=dateKey(day);
-    const ref=doc(db,"users",APP_USER,"months",monthKey(),"records",key);
-    const current=records[key]?.[goal.id] === true;
-    records[key]={...(records[key]||{}),[goal.id]:!current};
-    await setDoc(ref,records[key],{merge:true});
+  // Trạng thái lưu trong Firestore:
+  // true -> Hoàn thành (✓)
+  // "freeze" -> Ngày nghỉ phép / miễn tử (🟡) - giữ nguyên chuỗi streak, không bị trừ điểm
+  // false / undefined -> Chưa làm
+  async function toggleDay(goal, day, forceMode = null){
+    const key = dateKey(day);
+    const ref = doc(db,"users",APP_USER,"months",monthKey(),"records",key);
+    const currentVal = records[key]?.[goal.id];
+
+    let nextVal;
+    if (forceMode === "freeze") {
+      nextVal = currentVal === "freeze" ? false : "freeze";
+    } else {
+      nextVal = currentVal === true ? false : true;
+    }
+
+    records[key] = {...(records[key]||{}), [goal.id]: nextVal};
+    await setDoc(ref, records[key], {merge:true});
+
+    if (nextVal === true) {
+      showToast(`✅ Đã chốt "${goal.name}" ngày ${day}!`);
+    } else if (nextVal === "freeze") {
+      showToast(`🟡 Đã bật ngày nghỉ phép (giữ chuỗi) cho ngày ${day}`);
+    }
     render();
   }
 
+  // Tính chuỗi ngày liên tiếp (Streak) cho mục tiêu hàng ngày
+  function calculateDailyStreak(goal){
+    const now = new Date();
+    const isCur = isCurrentViewingMonth();
+    const maxDay = isCur ? now.getDate() : daysInMonth();
+    let streak = 0;
+
+    // Nếu hôm nay chưa tick thì vẫn tính chuỗi tính đến hôm qua
+    let startDay = maxDay;
+    if (isCur) {
+      const todayVal = records[dateKey(maxDay)]?.[goal.id];
+      if (todayVal !== true && todayVal !== "freeze") {
+        startDay = maxDay - 1;
+      }
+    }
+
+    for (let d = startDay; d >= 1; d--) {
+      const val = records[dateKey(d)]?.[goal.id];
+      if (val === true) streak++;
+      else if (val === "freeze") continue; // Ngày nghỉ phép không làm đứt chuỗi
+      else break;
+    }
+
+    // Nếu chuỗi chạy xuyên sang đầu tháng, cộng tiếp từ cuối tháng trước
+    if (startDay >= 1) {
+      let connectedToFirst = true;
+      for (let d = 1; d <= startDay; d++) {
+        const val = records[dateKey(d)]?.[goal.id];
+        if (val !== true && val !== "freeze") { connectedToFirst = false; break; }
+      }
+      if (connectedToFirst) {
+        const prevDate = new Date(selectedDate.getFullYear(), selectedDate.getMonth()-1, 1);
+        const prevKeyPrefix = getMonthKey(prevDate);
+        const prevTotalDays = daysInMonth(prevDate);
+        for (let d = prevTotalDays; d >= 1; d--) {
+          const pKey = `${prevKeyPrefix}-${String(d).padStart(2,"0")}`;
+          const val = prevMonthRecords[pKey]?.[goal.id];
+          if (val === true) streak++;
+          else if (val === "freeze") continue;
+          else break;
+        }
+      }
+    }
+    return streak;
+  }
+
   function dailyStats(goal){
-    const total=daysInMonth();
-    let done=0;
-    for(let d=1;d<=total;d++) if(records[dateKey(d)]?.[goal.id]) done++;
-    return {done,total,pct: total ? Math.round(done/total*100) : 0};
+    const total = daysInMonth();
+    const elapsed = getElapsedDays();
+    let done = 0;
+    let freezeCount = 0;
+
+    for(let d=1; d<=total; d++){
+      const val = records[dateKey(d)]?.[goal.id];
+      if(val === true) done++;
+      else if(val === "freeze") freezeCount++;
+    }
+
+    // Mẫu số là số ngày đã trôi qua trừ đi số ngày nghỉ phép hợp lệ
+    const effectiveDenominator = Math.max(1, elapsed - freezeCount);
+    const pct = elapsed === 0 ? 0 : Math.min(100, Math.round((done / effectiveDenominator) * 100));
+    const streak = calculateDailyStreak(goal);
+
+    return {done, freezeCount, total, elapsed, pct, streak};
   }
 
   function exerciseStats(goal){
-    const total=daysInMonth();
-    let done=0;
-    for(let d=1;d<=total;d++) if(records[dateKey(d)]?.[goal.id]) done++;
-    const weeks=[];
-    let weekCount=0;
-    let weekDone=0;
-    for(let d=1;d<=total;d++){
-      const date=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),d);
-      const mondayIndex=(date.getDay()+6)%7;
-      if(mondayIndex===0 && d!==1){
-        weeks.push({done:weekDone});
-        weekCount++;
-        weekDone=0;
-      }
-      if(records[dateKey(d)]?.[goal.id]) weekDone++;
+    const total = daysInMonth();
+    const elapsed = getElapsedDays();
+    let done = 0;
+    for(let d=1; d<=total; d++){
+      if(records[dateKey(d)]?.[goal.id] === true) done++;
     }
-    weeks.push({done:weekDone}); weekCount++;
-    const achieved=weeks.filter(w=>w.done>=4).length;
-    return {done,total,pct:weekCount?Math.round(achieved/weekCount*100):0,weeks,weekCount,achieved};
+
+    const weeks = [];
+    let weekDone = 0;
+    let weekDays = 0;
+
+    for(let d=1; d<=total; d++){
+      const date = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), d);
+      const mondayIndex = (date.getDay()+6)%7;
+      if(mondayIndex === 0 && d !== 1){
+        weeks.push({done: weekDone, days: weekDays});
+        weekDone = 0;
+        weekDays = 0;
+      }
+      weekDays++;
+      if(records[dateKey(d)]?.[goal.id] === true) weekDone++;
+    }
+    weeks.push({done: weekDone, days: weekDays});
+
+    // Mục tiêu tuần tỉ lệ thuận nếu tuần lẻ đầu/cuối tháng ít hơn 5 ngày
+    const enrichedWeeks = weeks.map(w => {
+      const target = w.days >= 5 ? 4 : Math.max(1, Math.round((w.days / 7) * 4));
+      return { ...w, target, isOk: w.done >= target };
+    });
+
+    const achieved = enrichedWeeks.filter(w => w.isOk).length;
+    // Tính % theo tiến độ thực tế: trung bình 4 buổi / 7 ngày
+    const expectedSessions = elapsed === 0 ? 0 : Math.max(1, Math.round((elapsed / 7) * 4));
+    const pct = elapsed === 0 ? 0 : Math.min(100, Math.round((done / expectedSessions) * 100));
+
+    return {done, total, elapsed, expectedSessions, pct, weeks: enrichedWeeks, weekCount: enrichedWeeks.length, achieved};
   }
 
   function overall(){
     if(!goals.length) return 0;
-    let sum=0;
-    goals.forEach(g=>sum += g.type==="weekly4" ? exerciseStats(g).pct : dailyStats(g).pct);
-    return Math.round(sum/goals.length);
+    let sum = 0;
+    goals.forEach(g => sum += g.type === "weekly4" ? exerciseStats(g).pct : dailyStats(g).pct);
+    return Math.round(sum / goals.length);
   }
 
   function renderMonthSelect(){
-    const y=selectedDate.getFullYear(), m=selectedDate.getMonth();
-    $("monthLabel").textContent=new Intl.DateTimeFormat("vi-VN",{month:"long",year:"numeric"}).format(selectedDate);
-    $("monthSelect").innerHTML=Array.from({length:12},(_,i)=>{
-      const value=String(i+1).padStart(2,"0");
+    const y = selectedDate.getFullYear(), m = selectedDate.getMonth();
+    $("monthLabel").textContent = new Intl.DateTimeFormat("vi-VN",{month:"long",year:"numeric"}).format(selectedDate);
+    $("monthSelect").innerHTML = Array.from({length:12},(_,i)=>{
+      const value = String(i+1).padStart(2,"0");
       return `<option value="${i}" ${i===m?"selected":""}>Tháng ${value}/${y}</option>`;
     }).join("");
   }
 
+  function renderTodaySection(){
+    const section = $("todaySection");
+    if (!isCurrentViewingMonth() || !goals.length) {
+      section.style.display = "none";
+      return;
+    }
+    section.style.display = "block";
+    const now = new Date();
+    const todayNum = now.getDate();
+    const dayNames = ["Chủ Nhật","Thứ Hai","Thứ Ba","Thứ Tư","Thứ Năm","Thứ Sáu","Thứ Bảy"];
+    $("todayTitle").textContent = `⚡ Chốt nhanh hôm nay (${dayNames[now.getDay()]}, ${todayNum}/${now.getMonth()+1})`;
+
+    const key = dateKey(todayNum);
+    $("todayGrid").innerHTML = goals.map(g => {
+      const val = records[key]?.[g.id];
+      const isDone = val === true;
+      const isFreeze = val === "freeze";
+      const subText = g.type === "weekly4"
+        ? `Tuần này: ${exerciseStats(g).done} buổi cả tháng`
+        : `Chuỗi hiện tại: 🔥 ${calculateDailyStreak(g)} ngày`;
+
+      return `
+        <button class="today-item ${isDone ? 'done' : ''} ${isFreeze ? 'freeze' : ''}" data-today-goal="${g.id}">
+          <div class="today-item-left">
+            <span class="today-icon">${escapeHtml(g.icon || "🎯")}</span>
+            <div style="min-width:0">
+              <div class="today-name">${escapeHtml(g.name)}</div>
+              <div class="today-streak">${isFreeze ? "🟡 Đang dùng ngày nghỉ phép" : subText}</div>
+            </div>
+          </div>
+          <div class="today-check">${isDone ? "✓" : isFreeze ? "🟡" : ""}</div>
+        </button>
+      `;
+    }).join("");
+
+    $("todayGrid").querySelectorAll("[data-today-goal]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const g = goals.find(x => x.id === btn.dataset.todayGoal);
+        if (g) toggleDay(g, todayNum);
+      });
+    });
+  }
+
   function render(){
     renderMonthSelect();
-    const op=overall();
-    $("overallPercent").textContent=op+"%";
-    $("overallBar").style.width=op+"%";
-    const cards=$("cards");
-    if(!goals.length){cards.innerHTML='<div class="empty-state">Chưa có mục tiêu nào.</div>';return;}
+    const op = overall();
+    const elapsed = getElapsedDays();
+    const totalDays = daysInMonth();
 
-    // Đã fix: loại bỏ phần gán trùng lặp bên dưới
-    cards.innerHTML=goals.map(goal=>{
-      if(goal.type==="weekly4") return renderExercise(goal);
-      const s=dailyStats(goal), total=daysInMonth();
-      const first=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
-      const offset=(first.getDay()+6)%7;
-      let cells="";
-      for(let i=0;i<offset;i++) cells+='<div class="day empty"></div>';
-      for(let d=1;d<=total;d++){
-        const done=records[dateKey(d)]?.[goal.id]===true;
-        const today=new Date();
-        const isToday=today.getFullYear()===selectedDate.getFullYear()&&today.getMonth()===selectedDate.getMonth()&&today.getDate()===d;
-        cells+=`<button class="day ${done?"done":""} ${isToday?"today":""}" data-goal="${goal.id}" data-day="${d}">${done?"✓":d}</button>`;
-      }
+    $("overallPercent").textContent = op + "%";
+    $("overallBar").style.width = op + "%";
+
+    const badge = $("paceBadge");
+    if (isCurrentViewingMonth()) {
+      $("summaryTitle").textContent = `PHONG ĐỘ THỰC TẾ (NGÀY 1 → ${elapsed})`;
+      $("dayProgressLabel").textContent = `Đã qua ${elapsed}/${totalDays} ngày trong tháng`;
+      if (op >= 85) { badge.textContent = "🔥 Phong độ đỉnh cao"; badge.className = "pace-badge great"; }
+      else if (op >= 60) { badge.textContent = "💪 Đang giữ nhịp tốt"; badge.className = "pace-badge"; }
+      else { badge.textContent = "⚡ Cần tăng tốc hôm nay"; badge.className = "pace-badge warn"; }
+    } else if (isPastMonth()) {
+      $("summaryTitle").textContent = "TỔNG KẾT THÁNG ĐÃ QUA";
+      $("dayProgressLabel").textContent = `Hoàn tất ${totalDays}/${totalDays} ngày`;
+      badge.textContent = op >= 80 ? "🏆 Tháng xuất sắc" : "📊 Đã chốt sổ";
+      badge.className = op >= 80 ? "pace-badge great" : "pace-badge";
+    } else {
+      $("summaryTitle").textContent = "KẾ HOẠCH THÁNG TỚI";
+      $("dayProgressLabel").textContent = `${totalDays} ngày sắp tới`;
+      badge.textContent = "🗓️ Sẵn sàng";
+      badge.className = "pace-badge";
+    }
+
+    renderTodaySection();
+
+    const cards = $("cards");
+    if(!goals.length){
+      cards.innerHTML = '<div class="empty-state">Chưa có mục tiêu nào. Nhấn "＋ Thêm mục tiêu mới" để bắt đầu!</div>';
+      return;
+    }
+
+    cards.innerHTML = goals.map(goal => {
+      if(goal.type === "weekly4") return renderExercise(goal);
+      const s = dailyStats(goal);
+      const streakClass = s.streak > 0 ? "streak-pill" : "streak-pill zero";
+
       return `
         <section class="card">
           <div class="card-head">
-            <div><div class="goal-name">${escapeHtml(goal.icon||"🎯")} ${escapeHtml(goal.name)}</div><div class="goal-type">Theo dõi hàng ngày</div></div>
+            <div>
+              <div class="goal-title-row">
+                <div class="goal-name">${escapeHtml(goal.icon||"🎯")} ${escapeHtml(goal.name)}</div>
+                <span class="${streakClass}">🔥 Chuỗi ${s.streak} ngày</span>
+              </div>
+              <div class="goal-type">Mục tiêu hàng ngày ${s.freezeCount > 0 ? `• Đã dùng ${s.freezeCount} ngày nghỉ phép` : ""}</div>
+            </div>
             <div class="actions">
+              ${isCurrentViewingMonth() ? `<button class="freeze-btn" data-freeze="${goal.id}" title="Đánh dấu hôm nay là ngày nghỉ phép (không mất chuỗi)">🟡 Nghỉ phép</button>` : ""}
               <button class="icon-btn edit" data-id="${goal.id}" title="Sửa">✏️</button>
               <button class="icon-btn delete" data-id="${goal.id}" title="Xóa">🗑️</button>
             </div>
           </div>
-          <div class="stats"><span>Hoàn thành: <strong>${s.done}/${s.total} ngày</strong></span><strong>${s.pct}%</strong></div>
-          <div class="bar"><div class="fill" style="width:${s.pct}%;background:#182033"></div></div>
+          <div class="stats">
+            <span>Hoàn thành: <strong>${s.done}/${s.elapsed} ngày đã qua</strong> (Tổng ${s.total} ngày)</span>
+            <strong>${s.pct}%</strong>
+          </div>
+          <div class="bar"><div class="fill" style="width:${s.pct}%;background:${s.pct>=80?'#10b981':'#182033'}"></div></div>
           <div class="calendar">
             ${["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="day-label">${x}</div>`).join("")}
-            ${cells}
+            ${buildCalendarCells(goal)}
+          </div>
+          <div class="legend">
+            <span><i class="dot" style="background:#182033"></i> Hoàn thành</span>
+            <span><i class="dot" style="background:#fef3c7;border:1px solid #f59e0b"></i> Ngày nghỉ phép (giữ chuỗi)</span>
+            <span><i class="dot" style="border:2px solid #3b82f6"></i> Hôm nay</span>
           </div>
         </section>`;
     }).join("");
 
-    cards.querySelectorAll(".day[data-goal]").forEach(btn=>btn.addEventListener("click",()=>toggleDay(goals.find(g=>g.id===btn.dataset.goal),Number(btn.dataset.day))));
-    cards.querySelectorAll(".edit").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.id)));
-    cards.querySelectorAll(".delete").forEach(b=>b.addEventListener("click",()=>removeGoal(b.dataset.id)));
+    cards.querySelectorAll(".day[data-goal]").forEach(btn => {
+      btn.addEventListener("click", () => toggleDay(goals.find(g => g.id === btn.dataset.goal), Number(btn.dataset.day)));
+    });
+    cards.querySelectorAll("[data-freeze]").forEach(btn => {
+      btn.addEventListener("click", () => toggleDay(goals.find(g => g.id === btn.dataset.freeze), new Date().getDate(), "freeze"));
+    });
+    cards.querySelectorAll(".edit").forEach(b => b.addEventListener("click", () => openModal(b.dataset.id)));
+    cards.querySelectorAll(".delete").forEach(b => b.addEventListener("click", () => removeGoal(b.dataset.id)));
   }
 
   function renderExercise(goal){
-    const s=exerciseStats(goal);
+    const s = exerciseStats(goal);
     return `
       <section class="card">
         <div class="card-head">
-          <div><div class="goal-name">${escapeHtml(goal.icon||"🏃")} ${escapeHtml(goal.name)}</div><div class="goal-type">Mục tiêu: đạt ít nhất 4 buổi trong mỗi tuần</div></div>
+          <div>
+            <div class="goal-title-row">
+              <div class="goal-name">${escapeHtml(goal.icon||"🏃")} ${escapeHtml(goal.name)}</div>
+              <span class="streak-pill ${s.done>0?'':'zero'}">💪 ${s.done} buổi tháng này</span>
+            </div>
+            <div class="goal-type">Mục tiêu: đạt ít nhất 4 buổi/tuần (tự chia tỉ lệ cho tuần lẻ đầu/cuối tháng)</div>
+          </div>
           <div class="actions">
             <button class="icon-btn edit" data-id="${goal.id}" title="Sửa">✏️</button>
             <button class="icon-btn delete" data-id="${goal.id}" title="Xóa">🗑️</button>
           </div>
         </div>
-        <div class="stats"><span>Tuần đạt mục tiêu: <strong>${s.achieved}/${s.weekCount}</strong></span><strong>${s.pct}%</strong></div>
-        <div class="bar"><div class="fill" style="width:${s.pct}%;background:#182033"></div></div>
-        <div class="week-grid">
-          ${s.weeks.map((w,i)=>`<div class="week ${w.done>=4?"ok":""}"><b>Tuần ${i+1} ${w.done>=4?"✅":"❌"}</b><span>${w.done}/4 buổi</span></div>`).join("")}
+        <div class="stats">
+          <span>Nhịp độ thực tế: <strong>${s.done}/${s.expectedSessions} buổi</strong> • Đạt chuẩn: <strong>${s.achieved}/${s.weekCount} tuần</strong></span>
+          <strong>${s.pct}%</strong>
         </div>
-        <div class="stats" style="margin-top:16px"><span>Chấm từng ngày ở lịch bên dưới</span><span>Đã tập: <strong>${s.done} ngày</strong></span></div>
+        <div class="bar"><div class="fill" style="width:${s.pct}%;background:${s.pct>=80?'#10b981':'#182033'}"></div></div>
+        <div class="week-grid">
+          ${s.weeks.map((w,i)=>`<div class="week ${w.isOk?"ok":""}"><b>Tuần ${i+1} ${w.isOk?"✅":"⏳"}</b><span>${w.done}/${w.target} buổi (${w.days} ngày)</span></div>`).join("")}
+        </div>
         <div class="calendar">
           ${["T2","T3","T4","T5","T6","T7","CN"].map(x=>`<div class="day-label">${x}</div>`).join("")}
-          ${exerciseCalendar(goal)}
+          ${buildCalendarCells(goal)}
         </div>
       </section>`;
   }
 
-  function exerciseCalendar(goal){
-    const total=daysInMonth(), first=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);
-    const offset=(first.getDay()+6)%7;
-    let cells="";
-    for(let i=0;i<offset;i++) cells+='<div class="day empty"></div>';
-    for(let d=1;d<=total;d++){
-      const done=records[dateKey(d)]?.[goal.id]===true;
-      const today=new Date();
-      const isToday=today.getFullYear()===selectedDate.getFullYear()&&today.getMonth()===selectedDate.getMonth()&&today.getDate()===d;
-      cells+=`<button class="day ${done?"done":""} ${isToday?"today":""}" data-goal="${goal.id}" data-day="${d}">${done?"✓":d}</button>`;
+  function buildCalendarCells(goal){
+    const total = daysInMonth();
+    const first = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+    const offset = (first.getDay()+6)%7;
+    const today = new Date();
+    const isCurMonth = isCurrentViewingMonth();
+    let cells = "";
+
+    for(let i=0; i<offset; i++) cells += '<div class="day empty"></div>';
+    for(let d=1; d<=total; d++){
+      const val = records[dateKey(d)]?.[goal.id];
+      const isDone = val === true;
+      const isFreeze = val === "freeze";
+      const isToday = isCurMonth && today.getDate() === d;
+      const isFuture = isCurMonth && d > today.getDate();
+
+      let label = d;
+      if (isDone) label = "✓";
+      else if (isFreeze) label = "🟡";
+
+      cells += `<button class="day ${isDone?"done":""} ${isFreeze?"freeze":""} ${isToday?"today":""} ${isFuture?"future":""}" data-goal="${goal.id}" data-day="${d}">${label}</button>`;
     }
     return cells;
   }
@@ -330,13 +635,13 @@
   }
 
   function openModal(id=null){
-    editingId=id;
-    $("modalTitle").textContent=id?"Sửa mục tiêu":"Thêm mục tiêu";
+    editingId = id;
+    $("modalTitle").textContent = id ? "Sửa mục tiêu" : "Thêm mục tiêu mới";
     if(id){
-      const g=goals.find(x=>x.id===id);
-      $("goalName").value=g.name;
-      $("goalIcon").value=g.icon||"🎯";
-      $("goalType").value=g.type||"daily";
+      const g = goals.find(x=>x.id===id);
+      $("goalName").value = g.name;
+      $("goalIcon").value = g.icon||"🎯";
+      $("goalType").value = g.type||"daily";
     }else{
       $("goalName").value=""; $("goalIcon").value="🎯"; $("goalType").value="daily";
     }
@@ -344,45 +649,102 @@
     $("goalName").focus();
   }
 
-  $("cancelModal").onclick=()=>$("modalWrap").style.display="none";
-  $("modalWrap").onclick=e=>{if(e.target===$("modalWrap")) $("modalWrap").style.display="none"};
-  $("addGoal").onclick=()=>openModal();
+  $("cancelModal").onclick = () => $("modalWrap").style.display="none";
+  $("modalWrap").onclick = e => {if(e.target===$("modalWrap")) $("modalWrap").style.display="none"};
+  $("addGoal").onclick = () => openModal();
 
-  $("saveGoal").onclick=async()=>{
-    const name=$("goalName").value.trim();
+  $("saveGoal").onclick = async () => {
+    const name = $("goalName").value.trim();
     if(!name){alert("Vui lòng nhập tên mục tiêu.");return}
-    const data={name,icon:$("goalIcon").value.trim()||"🎯",type:$("goalType").value};
+    const data = {name, icon:$("goalIcon").value.trim()||"🎯", type:$("goalType").value};
     if(editingId){
       await setDoc(doc(db,"users",APP_USER,"goals",editingId),data,{merge:true});
-      goals=goals.map(g=>g.id===editingId?{...g,...data}:g);
+      goals = goals.map(g=>g.id===editingId?{...g,...data}:g);
       showToast("Đã cập nhật mục tiêu");
     }else{
-      const id="goal_"+Date.now();
+      const id = "goal_"+Date.now();
       await setDoc(doc(db,"users",APP_USER,"goals",id),data);
       goals.push({id,...data});
-      showToast("Đã thêm mục tiêu");
+      showToast("Đã thêm mục tiêu mới");
     }
     $("modalWrap").style.display="none"; render();
   };
 
   async function removeGoal(id){
-    const g=goals.find(x=>x.id===id);
+    const g = goals.find(x=>x.id===id);
     if(!g || !confirm(`Xóa mục tiêu "${g.name}"?`)) return;
     await deleteDoc(doc(db,"users",APP_USER,"goals",id));
-    goals=goals.filter(x=>x.id!==id);
+    goals = goals.filter(x=>x.id!==id);
     render(); showToast("Đã xóa mục tiêu");
   }
 
-  $("prevMonth").onclick=async()=>{
-    selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()-1,1);
+  // Backup JSON
+  $("exportBtn").onclick = async () => {
+    const backup = {
+      exportedAt: new Date().toISOString(),
+      month: monthKey(),
+      goals,
+      records
+    };
+    const blob = new Blob([JSON.stringify(backup, null, 2)], {type: "application/json"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Backup_KyLuat_${monthKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("📥 Đã tải file backup tháng " + monthKey());
+  };
+
+  // Khôi phục JSON
+  $("importBtn").onclick = () => {
+    $("importFile").value = "";
+    $("importFile").click();
+  };
+
+  $("importFile").onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed.goals || !parsed.records || !parsed.month) {
+          alert("File JSON không đúng định dạng của web Kỷ Luật Bản Thân!");
+          return;
+        }
+        if (!confirm(`Khôi phục dữ liệu cho tháng ${parsed.month} (${parsed.goals.length} mục tiêu)?`)) return;
+
+        for (const g of parsed.goals) {
+          await setDoc(doc(db, "users", APP_USER, "goals", g.id), g, {merge: true});
+        }
+        for (const [dKey, dVal] of Object.entries(parsed.records)) {
+          await setDoc(doc(db, "users", APP_USER, "months", parsed.month, "records", dKey), dVal, {merge: true});
+        }
+
+        const [y, m] = parsed.month.split("-").map(Number);
+        selectedDate = new Date(y, m - 1, 1);
+        await loadGoals();
+        await loadRecords();
+        render();
+        showToast("✅ Khôi phục dữ liệu thành công!");
+      } catch (err) {
+        alert("Lỗi đọc file JSON: " + err.message);
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  $("prevMonth").onclick = async () => {
+    selectedDate = new Date(selectedDate.getFullYear(),selectedDate.getMonth()-1,1);
     await loadRecords(); render();
   };
-  $("nextMonth").onclick=async()=>{
-    selectedDate=new Date(selectedDate.getFullYear(),selectedDate.getMonth()+1,1);
+  $("nextMonth").onclick = async () => {
+    selectedDate = new Date(selectedDate.getFullYear(),selectedDate.getMonth()+1,1);
     await loadRecords(); render();
   };
-  $("monthSelect").onchange=async e=>{
-    selectedDate=new Date(selectedDate.getFullYear(),Number(e.target.value),1);
+  $("monthSelect").onchange = async e => {
+    selectedDate = new Date(selectedDate.getFullYear(),Number(e.target.value),1);
     await loadRecords(); render();
   };
 
